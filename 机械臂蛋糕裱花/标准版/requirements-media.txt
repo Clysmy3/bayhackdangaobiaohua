@@ -1,0 +1,4 @@
+-r requirements-geometry.txt
+fast-simplification==0.1.12
+Pillow==13.0.0
+imageio-ffmpeg==0.8.2
