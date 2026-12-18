@@ -5,7 +5,7 @@ from mathutils import Vector,Matrix,Euler
 from pathlib import Path
 import xml.etree.ElementTree as ET
 P=Path(os.environ.get('TX_TEMP','/tmp/txfilm'))
-ASSET=Path(os.environ.get('TX_ASSET','../arm_robotics_workspace/rebot-b601-workspace/simulation/mujoco/assets/00_arm_rs_asm_v3'))
+ASSET=Path(os.environ.get('TX_ASSET',Path(__file__).resolve().parents[2] / 'B601-RS/model'))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 random.seed(36);u=random.uniform;pick=random.choice
 s=bpy.context.scene

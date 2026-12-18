@@ -6,7 +6,7 @@ from scipy.optimize import least_squares
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from math import pi, sin, cos, atan2
-ASSET=Path(os.environ.get('TX_ASSET','../arm_robotics_workspace/rebot-b601-workspace/simulation/mujoco/assets/00_arm_rs_asm_v3'))
+ASSET=Path(os.environ.get('TX_ASSET',Path(__file__).resolve().parents[2] / 'B601-RS/model'))
 OUT=Path(os.environ.get('TX_TEMP','/tmp/txfilm'))
 root=ET.parse(ASSET/'00_arm_rs_asm_v3.xml').getroot().find('worldbody')
 def mat(r=np.eye(3),p=(0,0,0)):

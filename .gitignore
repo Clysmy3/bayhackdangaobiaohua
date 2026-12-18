@@ -6,3 +6,5 @@ __pycache__/
 /机械臂蛋糕裱花/ref/
 /机械臂蛋糕裱花/旧稿/
 /.venv/
+
+node_modules/

@@ -1,6 +1,6 @@
 # B601-RS 共享模型和仿真
 
-D17 莫比乌斯队 · 同席 / 逐瓣裱花
+D17 莫比乌斯队 · 机械臂蛋糕裱花
 
 **第一次打开只要跑仿真。** 这份目录包含本地模型、30 个 STL、一个四秒的 MuJoCo 跟踪示例和独立的 Seeed LeRobot 控制插件源码。无需下载其他模型，无需启动 ROS、接 CAN 或连机械臂。
 
@@ -34,6 +34,6 @@ Windows 可用 `py -3.12 -m venv .venv` 创建环境，接下来的命令用 `.v
 | --- | --- | --- |
 | RS 模型 | [Seeed-Projects/reBot-Isaacsim · 158f873](https://github.com/Seeed-Projects/reBot-Isaacsim/tree/158f87317fcaa35a7d1706ef364e324d3565939e/urdf/00-arm-rs_asm-v3) | 仅取 URDF 和 30 个 STL，保留 [MIT 许可](model/LICENSE) |
 | 控制插件 | [Seeed-Projects/lerobot-robot-seeed-b601 · a9de6d3](https://github.com/Seeed-Projects/lerobot-robot-seeed-b601/tree/a9de6d38315cd5913c6b5dbdaf57d7bb09d3cffa) | 保留 [MIT 许可](lerobot-b601/LICENSE)，移除发布工作流和仓库元数据，整理行尾及示例目录 |
-| 项目仿真 | 本目录的转换与运行脚本 | 对齐两套演示中的六轴方向与末端坐标，演示使用的 28 个网格已与原工位逐个比对。单独保留两指的完整碰撞网格 |
+| 项目仿真 | 本目录的转换与运行脚本 | 对齐裱花演示中的六轴方向与末端坐标，演示使用的 28 个网格已与原工位逐个比对。单独保留两指的完整碰撞网格 |
 
 可在本目录运行 `sha256sum -c SHA256SUMS` 核对模型文件。无需递归拉取子模块。

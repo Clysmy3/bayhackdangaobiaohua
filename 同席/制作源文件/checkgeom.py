@@ -2,7 +2,7 @@ import os
 import numpy as np, json, xml.etree.ElementTree as ET
 from pathlib import Path
 from scipy.spatial.transform import Rotation
-p=Path(os.environ.get('TX_ASSET','../arm_robotics_workspace/rebot-b601-workspace/simulation/mujoco/assets/00_arm_rs_asm_v3'))
+p=Path(os.environ.get('TX_ASSET',Path(__file__).resolve().parents[2] / 'B601-RS/model'))
 world=ET.parse(p/'00_arm_rs_asm_v3.xml').getroot().find('worldbody')
 poses=json.loads((Path(os.environ.get('TX_TEMP','/tmp/txfilm'))/'motion.json').read_text())
 def get(f):
