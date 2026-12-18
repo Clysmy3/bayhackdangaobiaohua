@@ -1,0 +1,1 @@
+{ "private": true, "dependencies": { "esbuild": "0.25.9", "three": "0.179.1" } }

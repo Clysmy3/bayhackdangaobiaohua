@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7f2">
+<title>逐瓣裱花 · 手腕与转台 | D17 莫比乌斯队</title>
+<!-- Embedded 3D library and decimated display assets
+/*LICENSE*/
+-->
+<style>
+:root{--paper:#f9f6f1;--panel:#fffdf9;--ink:#38242c;--rose:#9f3050;--tint:#f6e5e4;--muted:#77656b;--rule:#e4d9d5;--teal:#2c7467;font:15px/1.55 "Noto Sans CJK SC","PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}button,select{border:0;background:none;padding:0}button{transition:background .15s,color .15s}button:hover,a:hover{color:var(--rose)}button[aria-pressed=true]{color:var(--rose);background:var(--tint);font-weight:600}button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+.wrap{width:min(1520px,94%);margin:auto}header,footer,.row,nav,.stats,.controls,.tools{display:flex;align-items:center}header,footer,.between{justify-content:space-between}header{padding:24px 0 20px}header .row{gap:14px}header svg{color:var(--rose)}h1{font:700 33px/1.1 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.07em;margin:0}small,.note,footer{color:var(--muted);font-size:12px}header small{font-size:13px}header .divider{height:23px;border-left:1px solid var(--rule)}nav{gap:20px;font-size:14px}nav a:last-child{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff7ec;padding:9px 16px;border-radius:22px}nav a:hover{opacity:.82}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,31vw,432px);gap:22px}section,aside{min-width:0;border:1px solid var(--rule);border-radius:22px;background:var(--panel);overflow:hidden}
+section{display:flex;flex-direction:column}#stage{position:relative;flex:1;min-height:clamp(384px,36vw,667px);background:radial-gradient(ellipse at 45% 43%,#fffaf1 14%,#f3e9de 70%,#eeded3);isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
+#loading{position:absolute;left:10%;width:80%;top:46%;text-align:center;color:var(--muted);font-size:14px}
+#loading a{text-decoration:underline;color:var(--rose)}
+.overlay{position:absolute;pointer-events:none;display:flex;align-items:center;justify-content:space-between;gap:10px;left:22px;right:22px}
+.top{top:20px}.bottom{bottom:18px}.badge,.flag,.views{display:inline-flex;align-items:center;gap:6px;background:#fffcf5e8;border:1px solid #ffffffb8;box-shadow:0 1px 5px #42241c0c;border-radius:30px;padding:7px 13px;font-size:13px}
+.badge{font-weight:600;letter-spacing:.03em}.badge i{width:7px;height:7px;background:var(--teal);border-radius:50%}.badge i.on{background:var(--rose)}
+#reset{pointer-events:auto;display:grid;place-items:center;width:38px;height:38px;background:#fffcf5e8;border-radius:50%}
+#reset svg{width:18px;height:18px}
+.views{padding:4px;gap:1px;pointer-events:auto}.views button{border-radius:19px;padding:6px 14px;font-size:14px}.views button[aria-pressed=true]{background:var(--ink);color:white}.flag{color:#6c5954;font-size:12px}
+.deck{padding:17px 24px 21px}.row{gap:10px}.way{height:24px;display:flex;align-items:center;gap:14px}.way small{white-space:nowrap;min-width:103px;font-size:13px}
+#scrub{flex:1;min-width:20px;accent-color:var(--rose);height:24px;cursor:pointer;margin:0}
+.controls{gap:13px;margin-top:12px}.controls svg{width:20px;height:20px;display:block}#play{color:white;background:var(--rose);padding:14px;border-radius:50%}.controls .skip{padding:6px 1px}.controls .push{flex:1}.controls select{padding:7px;border-radius:8px;background:var(--paper);font-size:14px}
+#cycle,#all{border:1px solid var(--rule);padding:8px 13px;border-radius:20px;font-size:14px}#cycle[aria-pressed=true]{border-color:#edd3d5}#cycle b{font-size:17px;margin-right:3px;line-height:1}
+aside{padding:23px 24px 18px}.eyebrow{font-size:12px;letter-spacing:.07em;color:var(--muted)}h2{margin:0;font-size:22px;letter-spacing:.05em;font-weight:600}#rows{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:17px}
+#rows button{padding:9px 2px;border:1px solid var(--rule);border-radius:11px;font-size:14px}#rows button[aria-pressed=true]{border-color:#e4b5bd}#pick{display:flex;align-items:center;gap:5px;min-height:46px;margin:6px 0 9px;font-size:13px}
+#pick span{color:var(--muted);margin-right:4px}#pick button{font-size:13px;flex:0 1 32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule)}
+#pick button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:white}
+.caption{padding:11px 16px 14px;background:#f8f2eb;border-radius:13px;min-height:106px}.caption strong{color:var(--rose);font-weight:600;font-size:17px;line-height:1.9}.caption p{font-size:14px;margin:2px 0 0}.step{padding:9px 0 17px;display:flex;gap:5px}.step button{flex:1;border-radius:8px;min-height:37px;font-size:13px;border:1px solid var(--rule)}.step button[aria-pressed=true]{border-color:#e4b5bd}
+.info{display:flex;align-items:center;justify-content:space-between}.info b{font-size:14px}.chartwrap{margin:10px 0 0;display:grid;grid-template-columns:76px 1fr;align-items:stretch;column-gap:8px}
+.metrics{display:grid;grid-template-rows:repeat(3,1fr);height:177px}.metrics div{display:flex;flex-direction:column;justify-content:center;line-height:1.4;font-size:12px;color:var(--muted)}.metrics b{color:var(--ink);font-size:16px}
+#plots{touch-action:none;width:100%;height:177px;cursor:crosshair;min-width:0}.stats{border-top:1px solid var(--rule);margin-top:10px;padding-top:13px;justify-content:space-between;gap:10px}
+.stats div{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}.stats b{font-size:17px;font-weight:600;color:var(--ink)}
+footer{gap:16px;padding:16px 3px 20px}footer .row{gap:7px}footer a{border-bottom:1px solid #b999a3}.mark{font-weight:500;color:var(--teal)}
+@media(min-width:1500px){aside{padding:28px 30px}.step{margin-bottom:8px}.stats{margin-top:17px}.caption{margin-top:8px}}
+@media(max-width:1120px){main{gap:15px}.wrap{width:95%}aside{padding:19px 17px}.deck{padding:15px 17px}.controls{gap:9px}#all,#cycle{font-size:13px;padding:8px 10px}.views button{padding:5px 10px}.overlay{left:14px;right:14px}.flag{display:none}}
+@media(max-width:885px){.wrap{width:min(96%,755px)}main{grid-template-columns:1fr}#stage{min-height:0;height:clamp(325px,60vw,472px);flex:auto}aside{padding:20px 23px}.caption{min-height:0}header{padding:18px 4px}h1{font-size:28px}header small,header .divider{display:none}.controls{gap:15px}footer{flex-wrap:wrap}}
+@media(max-width:540px){:root{font-size:14px}.wrap{width:94%}h1{font-size:23px}header .row{gap:7px}header svg{width:28px}nav{gap:10px;font-size:12px}nav a:last-child{padding:7px 11px}nav a:first-child{display:none}section,aside{border-radius:17px}#stage{height:clamp(287px,80vw,390px)}.top{top:12px}.bottom{bottom:11px}.views{margin:auto}.views button{font-size:12px;padding:5px 12px}.badge{font-size:12px}.way{gap:8px}.way small{min-width:84px;font-size:11px}.deck{padding:10px 13px 13px}.controls{gap:7px;margin-top:9px}#play{padding:11px}.controls svg{width:17px;height:17px}#all,#cycle,.controls select{font-size:12px;padding:7px 8px}aside{padding:15px}.eyebrow{font-size:11px}h2{font-size:19px}#rows{margin-top:11px}#rows button{padding:8px 0;font-size:13px}.stats b{font-size:16px}footer{padding:12px 0 19px;gap:7px}.controls .push{display:none}.controls #all{margin-left:auto}#cycle b{display:none}}
+@media(max-width:360px){.controls{gap:4px}#all,#cycle,.controls select{font-size:11px;padding:7px 5px}#pick{gap:3px}.views button{padding:5px 8px}#stage{height:274px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="row">
+ <svg width="39" height="39" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M20 24c-5-1-5-9 1-9 5 0 7 7 3 11-6 6-17 1-17-8C7 7 24 4 29 11c3 4 4 13-2 19-8 7-20 3-23-5C0 15 8 10 11 10M17 14C22 3 38 7 38 20c0 10-12 19-21 17C5 34 4 23 11 17M23 17c4 5-1 9-4 6"/>
+ <path d="M21 37c6-7 9-16 18-15-2 13-9 16-18 15Z" stroke="#42806c"/></svg>
+ <h1>逐瓣裱花</h1><span class="divider"></span><small>B601-RS　/　玫瑰动作回放</small>
+ </div>
+ <nav><a href="../裱花练习台.html" target="_blank">回标准版</a><a href="演示/逐瓣裱花-玫瑰.mp4" target="_blank">▶　看完整影片</a></nav>
+</header>
+<main>
+<section aria-label="三维动作回放">
+<div id="stage">
+<canvas id="scene" aria-label="拖动旋转视角，滚轮或双指缩放"></canvas>
+<div id="loading">正在准备花嘴和转台…</div>
+<div class="overlay top">
+<span class="badge"><i id="led"></i><span id="status">离线回放</span></span>
+<button id="reset" title="还原视角" aria-label="还原视角"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+</div>
+<div class="overlay bottom"><div class="views" id="views"><button>花嘴</button><button>手腕</button><button>俯视</button><button>全景</button></div><span class="flag">拖动换角度 · 滚动缩放</span></div>
+</div>
+<div class="deck">
+<div class="way"><input id="scrub" aria-label="全片时间" type="range" min="0" max="1183" step="1" value="793"><small id="clock"></small></div>
+<div class="controls">
+<button id="prev" class="skip" aria-label="上一帧" title="上一帧 ←"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h2v14H4zm16 0v14L8 12Z"/></svg></button>
+<button id="play" aria-label="播放" title="空格键播放或暂停"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 3L21 12 6 21Z"/></svg></button>
+<button id="next" class="skip" aria-label="下一帧" title="下一帧 →"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 5h2v14h-2zM4 5v14l12-7Z"/></svg></button>
+<select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option></select>
+<div class="push"></div><button id="all">整朵播放</button><button id="cycle" aria-pressed="false"><b>↻</b>循环此瓣</button>
+</div>
+</div>
+</section>
+<aside>
+<div class="row between"><h2>手法拆解</h2><span class="eyebrow">花心　+　3　/　5　/　7</span></div>
+<div id="rows"><button>卷花心</button><button>内层</button><button>中层</button><button>外层</button></div>
+<div id="pick" aria-label="切换花瓣"></div>
+<div class="caption"><strong id="phase"></strong><p id="hint"></p></div>
+<div class="step" id="step"><button>落嘴</button><button>提腕</button><button>收压</button><button>离花</button></div>
+<div class="info"><b id="charttitle">这一瓣的动作</b><small>拖动曲线逐帧看</small></div>
+<div class="chartwrap">
+<div class="metrics"><div>宽端高度<b id="height"></b></div><div>窄端倾角<b id="opening"></b></div><div>相对挤压<b id="pressure"></b></div></div>
+<canvas id="plots" tabindex="0" aria-label="高度、倾角和挤压曲线，方向键切换画面"></canvas>
+</div>
+<div class="stats"><div>转台转过<b id="table"></b></div><div>水平摆角<b id="yaw"></b></div><div>腕部滚转<b id="roll"></b></div></div>
+</aside>
+</main>
+<footer><div class="row"><strong class="mark">D17　莫比乌斯队</strong> / 离线三维仿真</div><span>角度与挤压为演示设定。倾角正值向外，负值向心。未连接设备。</span></footer>
+</div>
+<script type="application/octet-stream" id="payload">@DATA@</script>
+<script>/*PLAYER*/</script>
+</body>
+</html>

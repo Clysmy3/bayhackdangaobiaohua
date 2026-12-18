@@ -63,3 +63,23 @@ Windows 使用 `py -3.12 -m venv .venv` 和 `.venv\Scripts\activate`。macOS 打
 - `trace.npz` 保存 1 kHz 全量数组。时间 `t` 用秒，`qref/q/v` 前六列用 rad、rad/s，最后两列为指爪的 m、m/s。`torque` 前六列为 N·m，后两列为 N。`target/xyz` 用米，`rot` 为出口坐标系在世界系的旋转矩阵。`state` 七列顺序与上文手法一致，位置用 mm，角度用度，最后一列为归一化挤压。`frame` 为手法时间轴，单项练习只截取对应区间。
 
 重做工程片可安装 `requirements-media.txt` 后运行 `python motion_video.py`。Linux 无桌面渲染需可用的 EGL，命令前加 `MUJOCO_GL=egl`。画字默认使用 Linux 的 Noto Sans CJK，其他平台可设置 `CAKE_FONTS` 指向含对应 TTC 的目录。工程片是无声双视角回放。
+
+## 重做主片、练习台与练习纸
+
+直接观看可下载[主片](../演示/一嘴三花-标准版.mp4)或打开[离线练习台](../裱花练习台.html)。重做时在本目录使用上面的 Python 环境。网页打包需 Node.js 和 npm，视频使用 Blender 5.3.1 和 Noto Sans CJK、Noto Serif CJK，练习纸使用 Droid Sans Fallback 和 Noto Sans。下列命令按 Linux 字体路径编写。每次修改动作后换一个空缓存目录，以免跳过已有帧。
+
+```bash
+python -m pip install -r requirements-media.txt
+export CAKE_TEMP="$(mktemp -d)"
+python 检查.py
+(cd 网页 && npm ci)
+python 网页.py
+python 练习纸.py
+export CAKE_W=1920 CAKE_SAMPLES=21
+CAKE_DIR=final CAKE_FRAMES="0:1036" blender -b --factory-startup --python-exit-code 1 -P 场景.py
+CAKE_W=1152 CAKE_VIEW=opening CAKE_DIR=opening-final CAKE_FRAMES="0:55" blender -b --factory-startup --python-exit-code 1 -P 场景.py
+CAKE_W=1152 CAKE_VIEW=wrist CAKE_DIR=wrist CAKE_FRAMES="510:646" blender -b --factory-startup --python-exit-code 1 -P 场景.py
+python 短片.py
+```
+
+主片和练习台按同一套手法做运动学回放，奶油由几何模型生成。动力学结果见上面的 MuJoCo 工程片。合成短片会使用[配音目录](配音/)中随附的 WAV 和时间表。需要重录旁白时，可另装 sherpa-onnx 和 soundfile，将 `KOKORO_MODEL` 指向 [Kokoro 中文模型](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh)的本地 ONNX 版本，参考[合成脚本](配音/合成.py)。模型权重未打包。
