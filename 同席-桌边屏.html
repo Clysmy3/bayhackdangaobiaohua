@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ed">
+<title>同席 · 桌边屏｜D17 莫比乌斯队</title>
+<style>
+:root{--ink:#193e37;--tomato:#e65f39;--brick:#b64122;--leaf:#56856a;--muted:#5d7166;--line:#dfddcc;--paper:#faf6ed;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif;--sans:"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{border:0;cursor:pointer;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.6em;background:none;white-space:nowrap;font:inherit;font-weight:600;touch-action:manipulation;transition:background .16s,transform .16s;padding:0}
+button:focus-visible{outline:3px solid #176d9a;outline-offset:5px}
+button:active{transform:scale(.97)}
+button[hidden],[hidden]{display:none!important}
+svg.icon{height:1.3em;width:1.3em;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;flex-shrink:0}
+#app{max-width:1920px;margin:auto;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 5.6vw}
+header,footer{align-items:center;display:flex;justify-content:space-between}
+header{height:clamp(78px,13vh,140px);border-bottom:1px solid var(--line)}
+.brand,.right,.status,.buttons,.actions,.demo{display:flex;align-items:center}
+.brand{gap:.7rem}
+.logo{width:clamp(50px,4.9vw,80px);overflow:visible}
+.brand strong{font-family:var(--serif);font-size:clamp(26px,2.5vw,43px);letter-spacing:.08em;line-height:1.25}
+.brand small{display:block;font:bold clamp(10px,.88vw,15px) Arial;letter-spacing:.31em;padding-left:2px;margin-top:3px}
+.right{gap:2.1vw}
+.team{font-size:clamp(14px,1.24vw,22px);letter-spacing:.04em;color:var(--muted);border-left:1px solid #d0d3bf;padding:.35em 0 .35em 1.55em;margin-left:.7em}
+.demo{font-size:clamp(14px,1.25vw,20px);gap:.7em;color:var(--muted)}
+.demo b{color:#98472d;background:#f8e5d7;border-radius:2em;padding:.34em .84em;font-weight:600}
+#fullscreen{border:1.5px solid #c8cdbf;border-radius:50%;height:2.6em;width:2.6em;font-size:clamp(17px,1.4vw,25px)}
+#fullscreen:hover,.secondary:hover{background:#eeeada}
+main{display:grid;grid-template-columns:41% 61%;align-items:center;padding:2.9vh 0 3vh}
+.copy{z-index:1}
+.status{gap:.7em;font-size:clamp(17px,1.5vw,26px);color:#416a50;font-weight:600;letter-spacing:.06em}
+.status:before{content:"";width:.53em;height:.53em;display:block;border-radius:50%;background:#558761;box-shadow:0 0 0 .27em #e0ebd9;margin-left:.22em}
+h1{font:700 clamp(56px,min(6.9vw,12vh),125px)/1.22 var(--serif);margin:.23em 0 .4em;letter-spacing:-.015em;white-space:nowrap}
+h1 em{font-style:normal;color:var(--tomato)}
+h1.compact{font-size:clamp(43px,min(5.65vw,9vh),108px);line-height:1.35;margin-top:.35em}
+h1.timer{font-size:clamp(46px,min(5.5vw,8.8vh),96px);line-height:1.25}
+h1 .num{font:600 1.91em/1.05 Arial,sans-serif;letter-spacing:-.065em;color:var(--tomato);margin-right:.11em}
+h1 .unit{font-size:.57em}
+.hint{font-size:clamp(16px,1.48vw,25px);line-height:1.55;margin:1em 0 0;color:var(--muted);white-space:pre-line}
+.buttons{gap:1.35vw}
+.primary,.secondary{border-radius:3em;font-size:clamp(18px,1.72vw,32px);padding:0 1.36em;height:3.05em;line-height:1.2}
+.primary{background:var(--ink);color:#fffef7}
+.primary:hover{background:#27594d}
+[data-mode="idle"] .primary,[data-mode="ready"] .primary,[data-mode="confirm"] .primary{background:#d94f2b;box-shadow:0 6px 0 #f0dbcb}
+[data-mode="idle"] .primary:hover,[data-mode="ready"] .primary:hover,[data-mode="confirm"] .primary:hover{background:#c34424}
+.secondary{border:1.5px solid #a4b4a7;font-size:clamp(16px,1.38vw,26px);padding:0 1.25em}
+[data-mode="hold"] .status,[data-mode="discard"] .status{color:var(--brick)}
+[data-mode="hold"] .status:before,[data-mode="discard"] .status:before{background:var(--tomato);box-shadow:0 0 0 .26em #ffdecb}
+#illustration{width:100%;max-height:69vh;min-height:320px;display:block;overflow:visible}
+.stroke{stroke:#21453c;stroke-width:3.8;stroke-linejoin:round;stroke-linecap:round}
+.fine{stroke-width:2.4}
+#scan,#pickup,#warning,#drops{opacity:0}
+[data-mode="confirm"] #scan,[data-mode="ready"] #pickup,[data-mode="hold"] #warning,[data-mode="discard"] #warning,[data-mode="drain"] #drops{opacity:1}
+#warning{transition:opacity .15s}
+#scan path,#pickup path{animation:glow 1.45s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+#drops path{animation:drop .86s ease-in infinite}
+#drops path:nth-child(2){animation-delay:-.4s}
+#drops path:nth-child(3){animation-delay:-.61s}
+@keyframes drop{from{transform:translateY(-3px);opacity:0}25%{opacity:1}to{transform:translateY(34px);opacity:0}}
+footer{height:clamp(90px,14vh,146px);border-top:1px solid var(--line);gap:4vw}
+ol{list-style:none;display:flex;flex:1;margin:0;padding:0;min-width:0}
+li{display:flex;align-items:center;gap:.55em;font-size:clamp(16px,1.48vw,25px);font-weight:500;color:#67766b;white-space:nowrap}
+li:not(:last-child){flex:1}
+li:not(:last-child):after{content:"";flex:1;height:2px;margin:0 .8em 0 .35em;background:#d6dacd;border-radius:4px}
+li i{display:grid;place-items:center;font:600 .84em/1 Arial;border:1.6px solid #b4bfaf;width:2.05em;height:2.05em;border-radius:50%}
+li.on{font-weight:700;color:var(--brick)}
+li.on i{color:white;border-color:var(--tomato);background:var(--tomato)}
+li.done{color:#39634f}
+li.done i{color:#f7fbef;background:#46785e;border-color:#46785e}
+li.done:after{background:#7e9e81}
+.actions{justify-content:flex-end;min-width:13vw}
+.safety{font-size:clamp(15px,1.22vw,23px);letter-spacing:.045em;color:var(--muted);display:flex;align-items:center;gap:.52em}
+#hand{font-size:clamp(15px,1.35vw,24px);color:var(--brick);border-color:#d6947e}
+#hand:hover{background:#f8e2d4}
+@media(max-aspect-ratio:6/5) and (min-width:761px){
+  #app{padding:0 4vw}main{grid-template-columns:42% 61%}h1{font-size:7.3vw}
+  .hint{font-size:1.78vw}footer{gap:3vw}
+  li:not(:last-child):after{margin:0 .2em 0 0}li{font-size:1.9vw;gap:.4em}
+  .secondary{font-size:1.68vw}.primary{font-size:2.15vw}
+}
+@media(max-width:760px) and (max-aspect-ratio:6/5),(max-aspect-ratio:4/5){
+  #app{padding:0 5vw}header{height:76px}.brand{gap:6px}.brand strong{font-size:23px}.brand small{font-size:8px}.logo{width:43px}
+  .team,.demo span{display:none}#fullscreen{font-size:15px}.demo{font-size:13px}
+  main{display:flex;flex-direction:column-reverse;justify-content:center;padding:2vh 0 3vh}
+  #illustration{max-height:39vh;min-height:0;width:min(100%,61vh)}
+  .copy{text-align:center;width:100%}.status,.buttons{justify-content:center}.status{font-size:16px}
+  h1,h1.compact,h1.timer{font-size:min(8.6vw,6.2vh);line-height:1.45;margin:.3em 0 .5em}
+  h1.compact,h1.timer{font-size:min(7.6vw,5.6vh)}h1 br{display:none}h1 .num{margin-left:.24em;font-size:1.48em}
+  .hint{font-size:clamp(14px,3.8vw,22px);margin-top:.9em;min-height:1.5em}
+  .primary{font-size:clamp(17px,4.2vw,27px)}.buttons{gap:4vw}
+  footer{height:auto;padding:2.3vh 0;flex-direction:column;gap:2.3vh}ol{width:100%}
+  li{font-size:clamp(13px,3.42vw,20px);gap:.35em}li i{width:1.85em;height:1.85em}
+  li:not(:last-child):after{margin:0 .25em 0 0}
+  .safety{font-size:14px}.actions{height:42px;justify-content:center}
+  #hand{height:2.68em}
+}
+@media(max-height:600px) and (min-aspect-ratio:6/5){
+  #app{padding:0 4vw}header{height:14vh}footer{height:15vh;gap:3vw}main{padding:2vh 0}
+  .brand strong{font-size:4.7vh}.brand small{font-size:1.7vh}.brand{gap:1.5vh}
+  .team{font-size:2.8vh}.demo{font-size:2.8vh}.logo{width:9vh}#fullscreen{font-size:3.6vh}
+  #illustration{min-height:0;max-height:66vh}h1{font-size:min(7.2vw,11vh)}
+  h1.compact,h1.timer{font-size:min(6vw,9.5vh)}
+  .hint{font-size:min(1.78vw,3.4vh)}.status{font-size:3.5vh}
+  .primary{font-size:min(2.3vw,4.1vh)}.secondary,#hand,.safety{font-size:min(1.95vw,3.4vh)}
+  li{font-size:min(2vw,3.4vh)}li:not(:last-child):after{margin:0 .2em}
+}
+@media(max-height:620px) and (max-aspect-ratio:4/5){
+ header{height:60px}#illustration{max-height:34vh}footer{gap:1.2vh}main{padding:1vh 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+ <symbol id="voice" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4" stroke-width="2.2"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M6.6 13V5a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-6a1.7 1.7 0 0 1 3.4 0v7-4a1.7 1.7 0 0 1 3.4 0v8c0 4-2.5 7-7 7-2.8 0-5.2-1.4-6.6-3.6L2.8 12a1.8 1.8 0 0 1 3-1.8Z"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.6 9-8 11-4.4-2-8-6-8-11V5Zm-4 9 3 3 5-5"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+ <symbol id="collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+ </defs>
+</svg>
+<div id="app" data-mode="idle">
+<header>
+ <div class="brand">
+  <svg class="logo" viewBox="0 0 70 64" aria-hidden="true">
+   <path d="M8 31h54c-3 17-15 23-27 23S11 48 8 31Z" fill="#e65f39"/>
+   <path d="M5 31h60M26 58h18" stroke="#193e37" stroke-width="5.1" stroke-linecap="round"/>
+   <path d="M34 16C25 2 14 7 14 15c0 9 12 11 21 0S55 5 55 15 43 26 34 14" stroke="#193e37" stroke-width="4.8" fill="none" stroke-linecap="round"/>
+   <path d="M17 37q3 6 9 8" fill="none" stroke="#ffbc88" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>
+  <div><strong>同席</strong><small>TONGXI</small></div>
+  <span class="team">D17　莫比乌斯队</span>
+ </div>
+ <div class="right">
+  <div class="demo"><b>模拟演示</b><span>未连接机械臂</span></div>
+  <button id="fullscreen" aria-label="全屏" title="全屏"><svg class="icon"><use href="#expand"/></svg></button>
+ </div>
+</header>
+<main>
+ <section class="copy" aria-label="当前任务">
+  <div class="status" role="status" id="status"></div>
+  <h1 id="title"></h1>
+  <div class="buttons">
+   <button class="primary" id="mainBtn"></button>
+   <button class="secondary" id="cancel" hidden>取消</button>
+  </div>
+  <div class="hint" id="hint"></div>
+ </section>
+ <svg id="illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 510" role="img" aria-label="概念动效，机械臂把 A 盘的茼蒿涮篮移到锅中，再送到右侧取餐托盘">
+ <defs>
+  <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fae9c7"/><stop offset="1" stop-color="#f7f0dc"/></linearGradient>
+  <linearGradient id="dish" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fffef6"/><stop offset=".76" stop-color="#faf4dc"/><stop offset="1" stop-color="#dddcc6"/></linearGradient>
+  <linearGradient id="pot" x1="0" x2="1"><stop stop-color="#d75232"/><stop offset=".26" stop-color="#f47d4e"/><stop offset=".7" stop-color="#e8633e"/><stop offset="1" stop-color="#bd4127"/></linearGradient>
+  <linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7dae9b"/><stop offset="1" stop-color="#cce8cf"/></linearGradient>
+  <g id="plate">
+   <ellipse cy="12" rx="92" ry="29" fill="#bca67b" opacity=".37"/>
+   <path d="M-91-2q3 31 91 33T91-2" fill="#d7d8be"/>
+   <ellipse rx="91" ry="26" cy="-3" fill="url(#dish)"/>
+   <ellipse rx="72" ry="18" cy="-2" fill="#e5e3cb" stroke="#9caa90" stroke-width="2"/>
+   <path d="M-44 15Q-5 23 36 16" fill="none" stroke="white"/>
+  </g>
+  <g id="leaf" stroke="#2c583a" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M1 0Q-12-5-14-16l10 2Q-16-20-16-32l10 5q-11-13-6-20l8 6Q-5-51 0-58q9 5 6 17l7-7q5 12-6 21l10-3Q16-20 6-15l10-2Q13-6 1 0Z" stroke-width="2.5"/>
+   <path d="M0 10V-46m0 32-8-9m8-3 8-9" fill="none" stroke="#d6ed90" stroke-width="2.5"/>
+  </g>
+  <g id="star" fill="#e65f39" stroke="none"><path d="M0-16Q2-2 14 0 2 2 0 16-2 2-14 0-2-2 0-16Z"/></g>
+  <g id="hub">
+   <circle r="32" fill="url(#dish)"/><circle r="21" stroke-width="3" fill="#ed7042"/><circle r="10" stroke="none" fill="#ffc38b"/>
+   <path d="M-13-8q4-8 12-8" fill="none" stroke="#fff4cf" stroke-width="3"/>
+  </g>
+ </defs>
+ <ellipse cx="377" cy="256" rx="239" ry="221" fill="url(#sun)"/>
+ <g fill="none" stroke="#e7d9ba" stroke-width="2.8" stroke-linecap="round">
+  <path d="M111 184Q134 73 254 32M619 132q22 32 23 70"/>
+ </g>
+ <use href="#star" transform="translate(166 115) scale(1.2)"/>
+ <use href="#star" transform="translate(203 86) scale(.64)"/>
+ <use href="#star" transform="translate(68 212) scale(.62)"/>
+ <circle cx="689" cy="255" r="5" fill="#deb061"/><circle cx="261" cy="55" r="4" fill="#deb061"/>
+ <path d="M55 393C-60 286 198 238 361 236S730 284 730 368 546 494 336 488Q122 483 55 393Z" fill="#ede3c9"/>
+ <path d="M56 375C-59 273 197 226 357 223S730 267 730 350 546 475 336 469Q120 463 56 375Z" fill="#f6edda" stroke="#eadfc6" stroke-width="2"/>
+ <g class="stroke">
+  <ellipse cx="494" cy="298" rx="90" ry="30" fill="#c3b996" stroke="none" opacity=".5"/>
+  <path d="M401 286v16a77 25 0 0 0 154 0v-16" fill="#366558"/>
+  <ellipse cx="478" cy="286" rx="77" ry="26" fill="#faf9eb"/>
+  <path d="M426 286q16-18 18-41h68q4 24 18 41-50 26-104 0Z" fill="url(#dish)"/>
+  <path d="M515 312q12-1 20-6" stroke="#ffd686" stroke-width="5"/>
+  <g stroke-linecap="round" fill="none">
+   <g id="links">
+    <path stroke-width="58"/><path stroke-width="50" stroke="#dddfcc"/><path stroke-width="38" stroke="#fffdf4"/>
+   </g>
+   <use href="#hub" transform="translate(478 253) scale(1.12)"/>
+   <g id="forearm">
+    <path stroke-width="50"/><path stroke-width="42" stroke="#dddfcc"/><path stroke-width="33" stroke="#fffdf4"/>
+   </g>
+   <use id="elbow" href="#hub"/>
+  </g>
+  <use href="#plate" transform="translate(97 389)"/>
+  <use href="#plate" transform="translate(589 406) scale(1.14 1.17)"/>
+  <g fill="#25483e" stroke="none" font-family="Arial,sans-serif" font-weight="700" font-size="20" text-anchor="middle">
+   <g transform="translate(97 421)"><rect x="-20" y="-16" width="40" height="32" rx="16"/><text y="7" fill="#fff8e9">A</text></g>
+   <g transform="translate(589 442)"><rect x="-61" y="-18" width="122" height="36" rx="18"/><text y="7" fill="#fff8e9" font-family="sans-serif" font-size="19">取餐托盘</text></g>
+  </g>
+  <g id="scan" fill="none" stroke="#dd542d" stroke-width="6"><path d="M14 311v-12q0-10 10-10h17M152 289h16q11 0 11 11v13M14 383v12q0 10 10 10h17m111 0h16q11 0 11-11v-13"/></g>
+  <g id="pickup" fill="none" stroke="#dd542d" stroke-width="6"><path d="M479 323v-12q0-10 10-10h17m164 0h17q11 0 11 11v13M479 402v12q0 10 10 10h17m164 0h17q11 0 11-11v-13"/></g>
+  <g transform="translate(336 336)">
+   <ellipse cy="91" rx="141" ry="42" fill="#aca179" stroke="none" opacity=".38"/>
+   <path d="M-130 64v18a130 42 0 0 0 260 0V64" fill="#224c42"/>
+   <ellipse rx="130" ry="42" cy="64" fill="#48816c"/>
+   <path d="M-129 30q-26-6-33-20a9 9 0 0 0-16 7q6 25 56 36M129 30q26-6 33-20a9 9 0 0 1 16 7q-6 25-56 36" fill="#365f50"/>
+   <ellipse rx="138" ry="49" fill="#fdf9e6"/><ellipse rx="126" ry="41" fill="url(#water)"/>
+   <path d="M-99-4q9-11 30-13M78 11q14-1 21-9m-187 18 19 5" fill="none" stroke="#eff8dc" stroke-width="4"/>
+  </g>
+  <g id="basket" class="fine">
+   <path d="M-61 0Q-54 48 0 48T61 0" fill="#b4c9b3" stroke-width="3"/>
+   <path d="M-61 0a61 21 0 0 1 122 0" fill="#97b6a0" stroke-width="4"/>
+   <path d="M47-14q-8-15-8-41v-48" fill="none" stroke-width="12"/>
+   <path d="M47-14q-8-15-8-41v-48" fill="none" stroke="#d2e0ca" stroke-width="6"/>
+   <rect x="28" y="-104" width="22" height="44" rx="8" fill="#ee7247" stroke-width="3"/>
+   <rect x="23" y="-105" width="32" height="11" rx="5" fill="#f6ad6e" stroke-width="3"/>
+   <use href="#leaf" transform="translate(-26 -5) rotate(-49) scale(.93)" fill="#689447"/>
+   <use href="#leaf" transform="translate(-18 -13) rotate(-14) scale(1.13)" fill="#9cbb56"/>
+   <use href="#leaf" transform="translate(4 -12) rotate(17)" fill="#538544"/>
+   <use href="#leaf" transform="translate(18 -4) rotate(43) scale(.91)" fill="#97bf53"/>
+   <use href="#leaf" transform="translate(2 11) rotate(72)" fill="#5f9a4b"/>
+   <use href="#leaf" transform="translate(-14 9) rotate(-53) scale(.85)" fill="#94c75c"/>
+   <use href="#leaf" transform="translate(4 14) rotate(-14) scale(.86)" fill="#76ab43"/>
+   <path d="M-61 0Q-54 48 0 48T61 0Q0 38-61 0Z" fill="#d7e4cf"/>
+   <path d="M-43 11q3 25 23 35m0-27q1 20 10 28M43 11q-3 25-23 35m0-27q-1 20-10 28M0 20v26m-52-26q48 29 104 0" fill="none" stroke="#5b7869"/>
+   <path d="M-61 0C-51 27 50 27 61 0" fill="none" stroke-width="10"/><path d="M-61 0C-51 27 50 27 61 0" fill="none" stroke="#f6f4da" stroke-width="5"/>
+   <g id="drops" fill="#649b96" stroke="none"><path d="M-23 48q-9 16 0 16t0-16"/><path d="M6 52q-9 16 0 16t0-16"/><path d="M29 46q-8 14 0 14t0-14"/></g>
+  </g>
+  <g transform="translate(336 336)">
+   <g id="surface" opacity="0">
+    <path d="M-90 9q28-8 55 3t56 1q28-8 69-3C90 49-90 49-90 9" fill="#9acbbb" fill-opacity=".85" stroke="none"/>
+    <path d="M-87 9q25-7 51 4t56 1q28-8 69-3M-25 28q18 6 44 0" stroke="#f2fae0" stroke-width="3" fill="none"/>
+   </g>
+   <path d="M-138 0C-135 71-118 100 0 100S135 71 138 0C126 62-126 62-138 0Z" fill="url(#pot)"/>
+   <path d="M-138 0C-134 66 134 66 138 0" stroke-width="13" fill="none"/>
+   <path d="M-138 0C-134 66 134 66 138 0" stroke-width="6" stroke="#ffce91" fill="none"/>
+   <path d="M-112 42q8 22 26 29m11 5 10 3" stroke-width="6" stroke="#ffac78" fill="none"/>
+   <path d="M-1 76c-24-27-34 11-13 6 13-4 15-17 27-15s10 19-2 14q-8-3-12-9" stroke="#ffeacf" fill="none"/>
+  </g>
+  <g id="wrist">
+    <g id="clawL"><path d="M-10 9v20h-10v21h9" fill="none" stroke-width="10"/><path d="M-10 9v20h-10v21h9" stroke-width="4" fill="none" stroke="#a5bdae"/></g>
+    <g id="clawR"><path d="M10 9v20h10v21H11" fill="none" stroke-width="10"/><path d="M10 9v20h10v21H11" stroke-width="4" fill="none" stroke="#a5bdae"/></g>
+    <rect x="-15" y="11" width="30" height="15" rx="4" fill="#396858"/>
+    <use href="#hub" transform="scale(.73)"/>
+  </g>
+  <g id="warning" transform="translate(333 187)"><circle r="57" stroke="#fffbf4" stroke-width="7" fill="#c74726"/><path d="M-12-18v36m24-36v36" stroke="white" stroke-width="12"/></g>
+ </g>
+ </svg>
+</main>
+<footer>
+ <ol id="steps" aria-label="流程">
+  <li><i>1</i>选菜</li><li><i>2</i>下锅</li><li><i>3</i>计时</li><li><i>4</i>沥水</li><li><i>5</i>取餐</li>
+ </ol>
+ <div class="actions">
+   <div id="notice" class="safety"><svg class="icon"><use href="#shield"/></svg>冷水 · 仿真食材</div>
+   <button class="secondary" id="hand" hidden><svg class="icon"><use href="#stop"/></svg>模拟有人伸手</button>
+ </div>
+</footer>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), app=$("app"), btn=$("mainBtn");
+const icon=name=>'<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const sec=12000;
+let phase="idle",hold="",elapsed=0,last=0,entered=0,remaining=12,frame=0;
+const sequence=[
+ ["pick",3000],["lower",3000],["soak",sec],["drain",3050],["place",2900],["return",1800]
+];
+const motion=p=>sequence.some(s=>s[0]===p);
+function draw(){
+ const active=motion(phase),mode=hold?"hold":phase;
+ app.dataset.mode=mode;
+ const views={
+ idle:["机械臂待命","你们聊<em>，</em><br>我来涮<em>。</em>","voice","帮我涮一下茼蒿","轻触按钮，模拟语音点菜。"],
+ confirm:["已按登记找到 A 盘","是这盘<br>茼蒿吗<em>？</em>","check","确认下锅","冷水演示 12 秒，仅用于展示流程。"],
+ pick:["A 盘 · 茼蒿","正在<br>提篮","pause","暂停","涮篮将从 A 盘移到锅边。"],
+ lower:["A 盘 · 茼蒿","正在<br>下锅","pause","暂停","涮篮入水后开始计时。"],
+ soak:["涮篮已入水","茼蒿还剩<br><span class='num' id='secs'>"+remaining+"</span><span class='unit'>秒</span>","pause","暂停","演示用时 12 秒，不代表食材熟度。"],
+ drain:["A 盘 · 茼蒿","正在<br>提篮沥水","pause","暂停","稍等一下，让水滴回锅里。"],
+ place:["A 盘 · 茼蒿","正在<br>放入托盘","pause","暂停","待机械臂退回后再取篮。"],
+ return:["涮篮已放稳","机械臂<br>正在退回","pause","暂停","请等候屏幕提示再取篮。"],
+ ready:["机械臂已退回","请到托盘<br>取篮<em>。</em>","check","已取走","本轮为仿真食材演示，请勿食用。"],
+ hold:[hold==="hand"?"检测到手进入操作区":hold==="clear"?"手已移开，等待确认":"已手动暂停","动作<br>已暂停","play",hold==="hand"?"模拟手已移开":"确认安全，继续",phase==="soak"?"浸泡仍在计时，还剩 <span id='secs'>"+remaining+"</span> 秒。":"请确认操作区无人，夹持与路径正常。"],
+ discard:["浸泡超时 · 本轮作废","保持停止<br>等待处理","again","重置演示","实际设备需由操作人员排查并重新装篮。"],
+ finish:["本轮已结束","谢谢<em>，</em><br>慢慢聊<em>。</em>","again","再演示一次","重播会重置桌面并重新装篮。"]
+ };
+ const [status,title,symbol,label,hint]=views[mode];
+ $("status").textContent=status;
+ $("title").innerHTML=title;
+ $("title").className=mode==="soak"?"timer":/^(idle|confirm|pick|lower|finish)$/.test(mode)?"":"compact";
+ btn.innerHTML=icon(symbol)+label;
+ $("hint").innerHTML=hint;
+ $("cancel").hidden=mode!=="confirm";
+ $("notice").hidden=active&&!hold;
+ $("hand").hidden=!active||!!hold;
+ const step={idle:0,confirm:0,pick:1,lower:1,soak:2,drain:3,place:3,return:3,ready:4,finish:5,discard:2}[phase];
+ Array.from($("steps").children).forEach((el,i)=>{
+  el.className=i===step?"on":i<step?"done":"";
+  if(i===step)el.setAttribute("aria-current","step"); else el.removeAttribute("aria-current");
+  el.firstElementChild.innerHTML=i<step?icon("check"):i+1;
+ });
+}
+const mix=(a,b,t)=>a+(b-a)*t;
+function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
+const move=(id,x,y)=>$(id).setAttribute("transform","translate("+x+" "+y+")");
+// 两段等长连杆在竖直平面内求解，再正投影到桌面场景。只控制 SVG。
+function arm(x,y,opening){
+ const dx=x-478,dz=177,s=.35,c=Math.sqrt(1-s*s),dy=(y-253-s*dz)/c;
+ const d=Math.hypot(dx,dz),length=Math.hypot(d,dy);
+ const h=Math.sqrt(Math.max(0,227*227-length*length/4));
+ const k=.5+dy*h/(length*d),ex=478+dx*k,ey=253+c*(dy/2-d*h/length)+s*dz*k;
+ for(const [id,tx,ty] of [["links",478,253],["forearm",x,y]]){
+  Array.from($(id).children).forEach((p,i)=>p.setAttribute("d","M"+tx+" "+(ty-(i===2?4:0))+"L"+ex+" "+(ey-(i===2?4:0))));
+ }
+ move("elbow",ex,ey);move("wrist",x,y);
+ move("clawL",-opening*10,0);move("clawR",opening*10,0);
+}
+function pose(){
+ const t=elapsed;
+ let bx=97,by=341,wx=611,wy=157,open=1,gripped=false;
+ if(phase==="pick"){
+   wx=mix(611,136,ease(t/1250));
+   wy=157-45*ease(t/800)+94*ease((t-1250)/680);
+   open=1-ease((t-1930)/340);
+   if(t>=2270){gripped=true;by=341-108*ease((t-2270)/730)}
+ }else if(phase==="lower"){
+   gripped=true;bx=mix(97,336,ease(t/1530));by=233+104*ease((t-1530)/1470);
+ }else if(phase==="soak"||phase==="discard"){
+   gripped=true;bx=336;by=337;
+ }else if(phase==="drain"){
+   gripped=true;bx=336;by=337-104*ease(t/1080);
+ }else if(phase==="place"){
+   gripped=true;bx=mix(336,589,ease(t/1550));by=233+125*ease((t-1550)/1350);
+ }else if(phase==="return"||phase==="ready"||phase==="finish"){
+   bx=589;by=358;
+   if(phase==="return"){
+     open=ease(t/420);wx=628-17*ease((t-950)/850);
+     wy=223-100*ease((t-420)/740)+34*ease((t-1160)/640);
+   }
+ }
+ if(gripped){wx=bx+39;wy=by-135;open=0}
+ $("basket").style.visibility=phase==="finish"?"hidden":"visible";
+ $("surface").setAttribute("opacity",bx===336?ease((by-280)/57):0);
+ move("basket",bx,by);arm(wx,wy,open);
+}
+function change(p,now=performance.now()){
+ phase=p;hold="";elapsed=0;last=now;
+ if(phase==="soak"){entered=now;remaining=12}
+ draw();pose();
+}
+function tick(){
+ frame=0;
+ if(!motion(phase))return;
+ const now=performance.now();
+ if(phase==="soak"){
+   elapsed=now-entered;
+   const left=Math.max(0,Math.ceil((sec-elapsed)/1000));
+   if(left!==remaining){remaining=left;$("secs").textContent=remaining}
+   if(elapsed>=sec&&(hold||elapsed>sec+1000)){change("discard");return}
+ }else if(!hold)elapsed+=Math.max(0,Math.min(110,now-last));
+ last=now;
+ const index=sequence.findIndex(s=>s[0]===phase);
+ if(!hold&&elapsed>=sequence[index][1])change(sequence[index+1]?.[0]||"ready",now);
+ else if(!hold&&phase!=="soak")pose();
+ schedule();
+}
+function schedule(){
+ if(!frame&&motion(phase)&&(!hold||phase==="soak"))frame=requestAnimationFrame(tick);
+}
+function stop(reason){
+ if(!motion(phase)||hold)return;
+ hold=reason;
+ if(phase==="soak"&&performance.now()-entered>=sec){change("discard");return}
+ draw();schedule();
+}
+btn.onclick=()=>{
+ if(phase==="idle")change("confirm");
+ else if(phase==="confirm"){change("pick");schedule()}
+ else if(phase==="ready")change("finish");
+ else if(phase==="finish"||phase==="discard")change("idle");
+ else if(!hold)stop("manual");
+ else{
+   if(phase==="soak"&&performance.now()-entered>=sec){change("discard");return}
+   hold=hold==="hand"?"clear":"";
+   last=performance.now();draw();schedule();
+ }
+};
+$("hand").onclick=()=>stop("hand");
+$("cancel").onclick=()=>change("idle");
+const full=$("fullscreen");
+full.hidden=!document.fullscreenEnabled;
+full.onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch{full.hidden=true}
+};
+document.addEventListener("fullscreenchange",()=>{
+ const large=!!document.fullscreenElement;
+ full.innerHTML=icon(large?"collapse":"expand");
+ full.title=large?"退出全屏":"全屏";full.setAttribute("aria-label",full.title)
+});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop("manual")});
+change("idle");
+</script>
+</body>
+</html>

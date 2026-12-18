@@ -1,0 +1,14 @@
+<svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#193e37">
+ <rect x="1" y="2" width="898" height="256" rx="25" fill="#f4ead7"/>
+ <path d="M249 79 Q439 13 631 79" stroke="#d9c4a2" fill="none" stroke-width="123" stroke-linecap="round" opacity=".57" transform="translate(0,15)"/>
+ <rect x="26" y="26" width="134" height="54" rx="9" fill="#193e37"/><text x="93" y="61" fill="#fbf5e7">桌边屏</text>
+ <circle cx="92" cy="134" r="34" fill="#fffdf6" stroke="#193e37" stroke-width="3"/><circle cx="92" cy="134" r="17" fill="#7c9c82"/>
+ <text x="235" y="156">机械臂底座</text><path d="M129 135h43" stroke="#193e37" stroke-width="2"/>
+ <circle cx="252" cy="77" r="47" fill="#fffaeb" stroke="#315d50" stroke-width="3"/><text x="252" y="85">A 盘</text>
+ <circle cx="442" cy="72" r="59" fill="#e65f39"/><circle cx="442" cy="72" r="47" fill="#fffaf2"/><text x="442" y="79">冷锅</text>
+ <rect x="571" y="44" width="137" height="89" rx="30" fill="#fdf9ec" stroke="#193e37" stroke-width="3"/><text x="640" y="94">取餐托盘</text>
+ <g fill="none" stroke="#d34b27" stroke-width="4" stroke-linecap="round"><path d="M317 75l48 -6m-13 -9l13 9 -10 12M519 70l39 6m-10 -12l10 12 -14 8"/></g>
+ <text x="798" y="65">操作区</text><text x="798" y="101" font-size="18" font-weight="400">移动中勿取</text>
+ <path d="M16 185H884" stroke="#396552" stroke-width="2" stroke-dasharray="8 6"/><text x="451" y="170" font-size="18">隔离边界</text>
+ <text x="450" y="233">共餐区　·　退回并禁止启动后，才开放取餐</text>
+</svg>
