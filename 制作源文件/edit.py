@@ -145,15 +145,15 @@ def annotate(i):
         txt(d,(102,215+y),'D17   /   莫比乌斯队',39,'#ffcf9d','Bold')
         d.rounded_rectangle((105,286+y,212,294+y),4,orange)
         txt(d,(91,417+y),'吃火锅，',130,cream,'Black','lm',True)
-        if t>1.02:
+        if t>=0:
             layer=Image.new('RGBA',(W,H))
-            txt(ImageDraw.Draw(layer),(91,613+round(36*(1-ease((t-1.02)/.56)))),'谁来看锅？',130,cream,'Black','lm',True)
-            layer.putalpha(layer.getchannel('A').point(lambda a:round(a*ease((t-1.02)/.46))))
+            txt(ImageDraw.Draw(layer),(91,613+round(36*(1-ease(t/.68)))),'谁来看锅？',130,cream,'Black','lm',True)
+            layer.putalpha(layer.getchannel('A').point(lambda a:round(a*(.84+.16*ease(t/.55)))))
             im.paste(layer,(0,0),layer)
         txt(d,(1835,88),'三维概念演示',32,green,'Bold','rm')
     elif i<282:marker(im,'B601-RS  智能餐桌机械臂')
     elif i<348:
-        marker(im,'模拟语音点菜')
+        marker(im,'语音点菜模拟')
         amp=ease((t-11.76)/.32)
         if amp:
             panel=Image.new('RGBA',(864,171));d=ImageDraw.Draw(panel,'RGBA')
@@ -171,7 +171,7 @@ def annotate(i):
     elif i<615:marker(im,'提篮越过锅沿','02')
     elif i<660:marker(im,'缓慢下放','03')
     elif i<720:marker(im,'入水计时  ·  还剩 %d 秒'%math.ceil(39.5-t),'04')
-    elif i<847:marker(im,'12 秒仅为演示用时')
+    elif i<847:marker(im,'演示计时不代表熟度')
     elif i<891:marker(im,'模拟有人伸手')
     elif i<929:marker(im,'移开后人工复核')
     elif i<948:marker(im,'已确认继续')
@@ -190,12 +190,12 @@ def annotate(i):
     line=next((text for a,b,text in captions if a<=t<b),'')
     if not 282<=i<348 and not 1194<=i<1260:
         im.paste(shade,(0,0),shade)
-        if line:txt(ImageDraw.Draw(im,'RGBA'),(960,965),line,54,cream,'Bold','mm',False,True)
+        if line and t<55.73:txt(ImageDraw.Draw(im,'RGBA'),(960,965),line,54,cream,'Bold','mm',False,True)
     if t>=55.73:
         card=titlecard(t)
         u=ease((t-55.73)/.64)
-        if line:txt(ImageDraw.Draw(card,'RGBA'),(960,994),line,44,cream,'Medium','mm')
         im=Image.blend(im,card,u)
+        if line:txt(ImageDraw.Draw(im,'RGBA'),(960,976),line,48,cream,'Bold','mm',False,True)
     return im
 def review():
     rows=[0,88,150,312,390,454,514,563,627,680,802,862,909,961,1007,1061,1126,1166,1216,1294,1370]
@@ -207,7 +207,7 @@ def review():
         sheet.paste(a,(j%3*500,j//3*282))
     sheet.save(P/'edit.jpg',quality=96)
 def encode(clean=False):
-    out=video/('同席-动作镜头.mp4' if clean else '同席-概念演示.mp4')
+    out=video/('同席-无旁白版.mp4' if clean else '同席-概念演示.mp4')
     wav='music.wav' if clean else 'final.wav'
     ff=[imageio_ffmpeg.get_ffmpeg_exe(),'-nostdin','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1920x1080','-r','24','-i','-', '-i',str(sound/wav),'-c:v','libx264','-threads','10','-preset','fast','-crf','16','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','-c:a','aac','-b:a','224k','-metadata','title=同席｜智能餐桌机械臂 · 三维概念演示','-metadata','artist=D17 莫比乌斯队',str(out)]
     writer=subprocess.Popen(ff,stdin=subprocess.PIPE)
@@ -216,6 +216,7 @@ def encode(clean=False):
         if clean:
             a=shot(i)
             if i>=1344:a=Image.blend(a,titlecard(i/24),ease((i-1344)/12))
+            else:marker(a,None)
         else:a=annotate(i)
         writer.stdin.write(a.tobytes())
     writer.stdin.close();assert writer.wait()==0
