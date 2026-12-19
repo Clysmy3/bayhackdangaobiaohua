@@ -1,0 +1,14 @@
+id: cream_face
+name: Cream Face
+name[zh]: 奶油小松
+version: 1.0.0
+author: D17
+desc: Animated face for the B601-RS cake decorator
+desc[zh]: 跟着裱花动作变化的表情屏
+icon: icon.png
+files:
+  - main.py
+  - face.py
+  - cues.py
+  - icon.png
+  - app.yaml
