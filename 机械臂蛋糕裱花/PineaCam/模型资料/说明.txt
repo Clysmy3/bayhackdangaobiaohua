@@ -1,0 +1,5 @@
+推荐用 Blender 打开 模型/PineaCam_screen.blend 查看带屏幕的相机。屏幕贴图已内嵌，另附 screen_texture.png 方便修改。
+PineaCam.blend 为正面产品场景，MaixCAM2.glb 为通用格式模型。
+cam.blend 是合并后的相机外观素材，在 Blender 中用「文件 → 追加 → cam.blend → Object」导入对象。直接打开会显示空场景。
+预览文件夹内有正面、屏幕及原色效果图。
+原始资料保留了本地资料压缩包和解压文件。STEP 为 Sipeed MaixCAM2 原厂结构参考，实际尺寸及开孔请对照实机，详见尺寸与来源说明.txt。
