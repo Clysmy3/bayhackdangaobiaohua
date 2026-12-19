@@ -1,0 +1,8 @@
+id: cream_loop
+name: Cream Loop
+name[zh]: 奶油小松
+version: 1.0.0
+author: D17
+desc: Cake decorating face loop
+desc[zh]: 离线循环表情，轻点切换，长按退出
+icon: icon.png
