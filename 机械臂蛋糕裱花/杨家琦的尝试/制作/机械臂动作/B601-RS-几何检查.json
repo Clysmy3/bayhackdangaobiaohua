@@ -1,0 +1,21 @@
+{
+  "count": 375,
+  "residual": 3.747712456241607e-10,
+  "peak_error_frame": 229,
+  "margin_degrees": 8.780324615425407,
+  "margin_frame": 546,
+  "max_step_degrees": 3.498407026579282,
+  "max_step_frame": 222,
+  "max_joint_speed_deg_s": [
+    52.61459373413272,
+    69.01640121580971,
+    63.07373149381476,
+    83.96176863790276,
+    82.18654684148628,
+    53.09480942942504
+  ],
+  "unit_info": "All *_frame fields use zero-based film frames at 24 fps. The step index is its arrival frame. The joint data below are for visualisation only. No collision check, no device control.",
+  "max_nozzle_error_mm": 9.269748599024214e-08,
+  "min_metal_height_mm": 0.49150849929235907,
+  "min_height_frame": 488
+}

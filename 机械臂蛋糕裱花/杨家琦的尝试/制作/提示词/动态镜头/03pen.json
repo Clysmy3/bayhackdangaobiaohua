@@ -1,0 +1,12 @@
+{
+  "name": "03pen",
+  "start": "pen",
+  "end": null,
+  "prompt": "The right hand is writing one small oval in the lower left of frame with the tip of her pencil. Her fingers bend with the careful movement of her hand. The very tip touches pure white paper most of the time then lifts just a little. The graphite is invisible, the paper stays immaculate. The wrist keeps extending out of the right border. Macro shot. Fixed overhead camera, the isolated hand on the pure white seamless background. Real skin and finger movement, no camera motion, same lens, stay inside the shot. Natural and slow.",
+  "seed": 8977,
+  "length": 53,
+  "w": 768,
+  "h": 864,
+  "shift": 5.0,
+  "steps": 4
+}

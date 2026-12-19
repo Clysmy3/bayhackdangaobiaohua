@@ -1,0 +1,12 @@
+{
+  "name": "06tap",
+  "start": "pickR",
+  "end": "pickedR",
+  "prompt": "Her right index finger is poised over the screen. The young woman calmly watches the tablet in front of her. She quietly breathes and blinks softly. Then her index finger touches the lower right of the screen once with confident intention, and lifts. The single tablet stays absolutely still, no changes to its angle or to the entirely grey empty screen. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 926,
+  "length": 49,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

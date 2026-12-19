@@ -1,0 +1,26 @@
+{
+  "B": {
+    "place_R": 107,
+    "add_Q": 121,
+    "slide_R": 42,
+    "hose_contact_mm3": {
+      "Q": 16.171,
+      "R": 14.746
+    }
+  },
+  "J6_V3.1": {
+    "dry_R": 207,
+    "add_Q": 125,
+    "slide_R": 40,
+    "hose_contact_mm3": {
+      "Q": 16.171,
+      "R": 14.746
+    }
+  },
+  "step_mm": 0.25,
+  "nominal_hose_mm": [
+    12,
+    16
+  ],
+  "scope": "Rigid Q and R displacements. Fitted hose is compliant. Insertion load and retention untested."
+}

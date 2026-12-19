@@ -1,0 +1,144 @@
+{
+  "00": {
+    "name": "00-可选-背板齿条与短筒试配.3mf",
+    "sha256": "89b29b238a15cb717d2e355d5c6109aba12430fa0e568d99f7e82de364f4e82b",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 6,
+    "layer_height": 0.2,
+    "layer_count": 70,
+    "print_time": "1h 3m 41s",
+    "mass_g": 31.74,
+    "prusa_cm3": 22.11
+  },
+  "01": {
+    "name": "01-硬料-底座与四组销键.3mf",
+    "sha256": "e99cb20dafed29ae926f54a535531598e78bf7c7e18ad5984268ff5a4ca046bc",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 9,
+    "layer_height": 0.2,
+    "layer_count": 551,
+    "print_time": "6h 28m 34s",
+    "mass_g": 179.56,
+    "prusa_cm3": 136.48
+  },
+  "02": {
+    "name": "02-硬料-料筒活塞齿条与导盖.3mf",
+    "sha256": "123eda564aa443bd9e3ee63463d095a2ca29255de750e31fd4d04b891cb86c5c",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 9,
+    "layer_height": 0.2,
+    "layer_count": 522,
+    "print_time": "5h 5m 31s",
+    "mass_g": 156.48,
+    "prusa_cm3": 113.01
+  },
+  "03": {
+    "name": "03-仅TPU-两种唇圈二选一.3mf",
+    "sha256": "83a5b478bbc4e020c8ed351df2ab0231d66ffd70cdbe1a42ce5122791062116c",
+    "bambu_config": "Bambu TPU for AMS @BBL A2L",
+    "parts": 2,
+    "layer_height": 0.16,
+    "layer_count": 23,
+    "print_time": "12m 26s",
+    "mass_g": 1.95,
+    "prusa_cm3": 1.61,
+    "toolpaths": {
+      "J": {
+        "top_path_outer_diameter_mm": 37.761,
+        "top_path_groove_mm": 1.056
+      },
+      "J0": {
+        "top_path_outer_diameter_mm": 37.601,
+        "top_path_groove_mm": 0.975
+      }
+    }
+  },
+  "04": {
+    "name": "04-可选-手拧版三个替换件.3mf",
+    "sha256": "643619d6abc2bac7f51b92a74f30ebfbd9e3165eb70e700a81ba9c2fe05ee09d",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 3,
+    "layer_height": 0.2,
+    "layer_count": 387,
+    "print_time": "3h 33m 37s",
+    "mass_g": 89.93,
+    "prusa_cm3": 65.59
+  },
+  "05": {
+    "name": "05-可选-只打活塞三件.3mf",
+    "sha256": "409d585858ea2b19bddda722cc7e5750fea8c51145f48881665cdfe3430800a7",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 3,
+    "layer_height": 0.2,
+    "layer_count": 120,
+    "print_time": "45m 47s",
+    "mass_g": 19.11,
+    "prusa_cm3": 14.08
+  },
+  "06": {
+    "name": "06-替代01和02-256方盘全部硬料.3mf",
+    "sha256": "774a9fbd761f9363da7f7b75add0a2f795362880c64d9f4e15369d7672b28032",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 18,
+    "layer_height": 0.2,
+    "layer_count": 551,
+    "print_time": "11h 14m 51s",
+    "mass_g": 336.03,
+    "prusa_cm3": 249.48
+  },
+  "07": {
+    "name": "07-赶时间-手推筒硬料.3mf",
+    "sha256": "3d2f8929e11922122f1acbbc3bfe46f5350e0f57c27bcf905782df8bbc8e6101",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 7,
+    "layer_height": 0.2,
+    "layer_count": 522,
+    "print_time": "2h 28m 20s",
+    "mass_g": 80.66,
+    "prusa_cm3": 59.08
+  },
+  "08": {
+    "name": "08-在07基础上补齐M7-免重打.3mf",
+    "sha256": "b96868d52f2672aadc1ac82215a934fa0a314edc90377964ca387f07186dadc6",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 12,
+    "layer_height": 0.2,
+    "layer_count": 551,
+    "print_time": "9h 25m 10s",
+    "mass_g": 264.87,
+    "prusa_cm3": 197.48
+  },
+  "09": {
+    "name": "09-可选-另一端管夹一对.3mf",
+    "sha256": "28b32d96182d344f862d7572d146b8b2cd8ac94b0b6937a5d7f1e2154731c0dd",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 2,
+    "layer_height": 0.2,
+    "layer_count": 37,
+    "print_time": "14m 54s",
+    "mass_g": 2.56,
+    "prusa_cm3": 1.92
+  },
+  "06a": {
+    "name": "06-替代01和02-256方盘全部硬料.3mf",
+    "sha256": "774a9fbd761f9363da7f7b75add0a2f795362880c64d9f4e15369d7672b28032",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 18,
+    "layer_height": 0.24,
+    "layer_count": 459,
+    "print_time": "8h 24m 9s",
+    "mass_g": 327.63,
+    "prusa_cm3": null
+  },
+  "08a": {
+    "name": "08-在07基础上补齐M7-免重打.3mf",
+    "sha256": "b96868d52f2672aadc1ac82215a934fa0a314edc90377964ca387f07186dadc6",
+    "bambu_config": "Bambu PLA Lite @BBL A2L 0.4 nozzle",
+    "parts": 12,
+    "layer_height": 0.24,
+    "layer_count": 459,
+    "print_time": "6h 56m 38s",
+    "mass_g": 258.13,
+    "prusa_cm3": null
+  }
+}

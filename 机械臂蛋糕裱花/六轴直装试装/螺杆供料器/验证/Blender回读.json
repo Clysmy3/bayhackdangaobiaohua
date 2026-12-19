@@ -1,0 +1,924 @@
+{
+ "01-螺杆供料器装配.blend": {
+  "title": "01   /   M7 · 小斗电动试装",
+  "count": 29,
+  "parts": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "J",
+   "K1",
+   "K2",
+   "L",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "N",
+   "P1",
+   "P2",
+   "Q",
+   "R",
+   "S",
+   "Tube",
+   "U",
+   "V1",
+   "V2",
+   "V3",
+   "V4",
+   "Y11",
+   "Y12"
+  ],
+  "max_export_delta_mm": 1.53e-05,
+  "all": [
+   {
+    "title": "01   /   M7 · 小斗电动试装",
+    "count": 29,
+    "parts": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "J",
+     "K1",
+     "K2",
+     "L",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "N",
+     "P1",
+     "P2",
+     "Q",
+     "R",
+     "S",
+     "Tube",
+     "U",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "02   /   全部分件",
+    "count": 29,
+    "parts": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "J",
+     "K1",
+     "K2",
+     "L",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "N",
+     "P1",
+     "P2",
+     "Q",
+     "R",
+     "S",
+     "Tube",
+     "U",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 4.58e-05
+   },
+   {
+    "title": "03   /   手轮 · 先敞口试料",
+    "count": 13,
+    "parts": [
+     "A",
+     "B",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K1",
+     "L",
+     "N",
+     "P1",
+     "S",
+     "U"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "04   /   沿轴剖开 · 省略销键",
+    "count": 14,
+    "parts": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "J",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "S",
+     "U"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "05   /   可换大斗",
+    "count": 29,
+    "parts": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G5",
+     "J",
+     "K1",
+     "K2",
+     "L",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "N",
+     "P1",
+     "P2",
+     "Q",
+     "R",
+     "S",
+     "Tube",
+     "U5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "06   /   断电查看进料口与联轴",
+    "count": 23,
+    "parts": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "J",
+     "K1",
+     "L",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "N",
+     "P1",
+     "S",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "07   /   试装顺序 · 保留 C",
+    "count": 7,
+    "parts": [
+     "C",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "T1",
+     "T2"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "08   /   F 先套 · J 后落",
+    "count": 3,
+    "parts": [
+     "F",
+     "J",
+     "S"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "09   /   J 落槽后 · 锥面与轴套",
+    "count": 3,
+    "parts": [
+     "F",
+     "J",
+     "S"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "10   /   对齿 · 对六方",
+    "count": 6,
+    "parts": [
+     "C",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "S"
+    ],
+    "max_export_delta_mm": 3.05e-05
+   },
+   {
+    "title": "11   /   动力传递剖开",
+    "count": 7,
+    "parts": [
+     "C",
+     "F",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "S"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "12   /   法兰一同落座",
+    "count": 8,
+    "parts": [
+     "A",
+     "B",
+     "D",
+     "F",
+     "J",
+     "K1",
+     "P1",
+     "S"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "13   /   料斗水平推入",
+    "count": 13,
+    "parts": [
+     "A",
+     "B",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K1",
+     "L",
+     "N",
+     "P1",
+     "S",
+     "U"
+    ],
+    "max_export_delta_mm": 2.29e-05
+   },
+   {
+    "title": "14   /   管夹榫槽与挡边",
+    "count": 4,
+    "parts": [
+     "B",
+     "Q",
+     "R",
+     "Tube"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "15   /   裸机后装 · 四螺丝",
+    "count": 11,
+    "parts": [
+     "E",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "16   /   电机座水平推入",
+    "count": 22,
+    "parts": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "J",
+     "K1",
+     "K2",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "P1",
+     "P2",
+     "S",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 2.29e-05
+   },
+   {
+    "title": "17   /   从另一侧看防退键",
+    "count": 21,
+    "parts": [
+     "A",
+     "B",
+     "C",
+     "E",
+     "F",
+     "J",
+     "K1",
+     "K2",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "P1",
+     "P2",
+     "S",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "18   /   断电补料 · 保持通气",
+    "count": 12,
+    "parts": [
+     "A",
+     "B",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K1",
+     "L",
+     "N",
+     "P1",
+     "S"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "19   /   短杆试配剖视",
+    "count": 3,
+    "parts": [
+     "C",
+     "T1",
+     "T2"
+    ],
+    "max_export_delta_mm": 4.7e-06
+   },
+   {
+    "title": "20   /   手动剖视 · 省略销键",
+    "count": 9,
+    "parts": [
+     "A",
+     "B",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "S",
+     "U"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "30   /   滑脚从出口端套入",
+    "count": 2,
+    "parts": [
+     "B",
+     "D"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "31   /   机筒对正后盖凸台",
+    "count": 4,
+    "parts": [
+     "B",
+     "F",
+     "J",
+     "S"
+    ],
+    "max_export_delta_mm": 3.05e-05
+   },
+   {
+    "title": "32   /   从手轮沿轴看出口",
+    "count": 13,
+    "parts": [
+     "A",
+     "B",
+     "D",
+     "F",
+     "G",
+     "H",
+     "J",
+     "K1",
+     "L",
+     "N",
+     "P1",
+     "S",
+     "U"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "33   /   大斗横闩与小键",
+    "count": 4,
+    "parts": [
+     "B",
+     "G5",
+     "L",
+     "N"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "34   /   单环端对齿轮",
+    "count": 1,
+    "parts": [
+     "C"
+    ],
+    "max_export_delta_mm": 1.9e-06
+   },
+   {
+    "title": "35   /   六角孔朝螺杆",
+    "count": 1,
+    "parts": [
+     "C"
+    ],
+    "max_export_delta_mm": 1.9e-06
+   },
+   {
+    "title": "36   /   单环 C 和双环 C2",
+    "count": 2,
+    "parts": [
+     "C",
+     "C2"
+    ],
+    "max_export_delta_mm": 2.9e-06
+   },
+   {
+    "title": "37   /   下排插键从侧面送入",
+    "count": 8,
+    "parts": [
+     "A",
+     "B",
+     "E",
+     "F",
+     "K1",
+     "K2",
+     "P1",
+     "P2"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "38   /   四孔直装座 E",
+    "count": 1,
+    "parts": [
+     "E"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "39   /   大斗手拧版",
+    "count": 13,
+    "parts": [
+     "A",
+     "B",
+     "D",
+     "F",
+     "G5",
+     "H",
+     "J",
+     "K1",
+     "L",
+     "N",
+     "P1",
+     "S",
+     "U5"
+    ],
+    "max_export_delta_mm": 1.53e-05
+   },
+   {
+    "title": "40   /   背面 · 螺丝和垫条",
+    "count": 12,
+    "parts": [
+     "C",
+     "E",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "41   /   背板 · 两条垫片",
+    "count": 7,
+    "parts": [
+     "E",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "42   /   左右出线 · 弯头示意",
+    "count": 14,
+    "parts": [
+     "C",
+     "E",
+     "LeadL",
+     "LeadR",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "43   /   线头向上",
+    "count": 13,
+    "parts": [
+     "C",
+     "E",
+     "LeadL",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "44   /   线头向下",
+    "count": 13,
+    "parts": [
+     "C",
+     "E",
+     "LeadD",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "45   /   线头向后",
+    "count": 13,
+    "parts": [
+     "C",
+     "E",
+     "LeadF",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "46   /   线头向前",
+    "count": 13,
+    "parts": [
+     "C",
+     "E",
+     "LeadB",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "47   /   垫片识别 · 上 1 下 2",
+    "count": 2,
+    "parts": [
+     "Y11",
+     "Y21"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "48   /   四个内侧孔 · 后端面",
+    "count": 4,
+    "parts": [
+     "M2",
+     "M3",
+     "M4",
+     "M5"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "49   /   螺丝头下 11 mm · 露出 3 mm",
+    "count": 7,
+    "parts": [
+     "E",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   },
+   {
+    "title": "50   /   电机直装座与联轴套",
+    "count": 12,
+    "parts": [
+     "C",
+     "E",
+     "M2",
+     "M3",
+     "M4",
+     "M5",
+     "V1",
+     "V2",
+     "V3",
+     "V4",
+     "Y11",
+     "Y12"
+    ],
+    "max_export_delta_mm": 7.6e-06
+   }
+  ],
+  "scenes": 41
+ },
+ "02-螺杆供料器分解.blend": {
+  "title": "02   /   全部分件",
+  "count": 29,
+  "parts": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "J",
+   "K1",
+   "K2",
+   "L",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "N",
+   "P1",
+   "P2",
+   "Q",
+   "R",
+   "S",
+   "Tube",
+   "U",
+   "V1",
+   "V2",
+   "V3",
+   "V4",
+   "Y11",
+   "Y12"
+  ],
+  "max_export_delta_mm": 4.58e-05,
+  "scenes": 41
+ },
+ "03-手动试料.blend": {
+  "title": "03   /   手轮 · 先敞口试料",
+  "count": 13,
+  "parts": [
+   "A",
+   "B",
+   "D",
+   "F",
+   "G",
+   "H",
+   "J",
+   "K1",
+   "L",
+   "N",
+   "P1",
+   "S",
+   "U"
+  ],
+  "max_export_delta_mm": 1.53e-05,
+  "scenes": 41
+ },
+ "04-整机-B601-RS与螺杆供料.blend": {
+  "title": "01   /   B601-RS   +   螺杆供料",
+  "count": 31,
+  "parts": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "J",
+   "K1",
+   "K2",
+   "L",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "N",
+   "P1",
+   "P2",
+   "Q",
+   "R",
+   "S",
+   "Tube",
+   "U",
+   "V1",
+   "V2",
+   "V3",
+   "V4",
+   "Y11",
+   "Y12",
+   "wrist_Q",
+   "wrist_R"
+  ],
+  "max_export_delta_mm": 7.02e-05,
+  "route": {
+   "hose_mm": 670.0,
+   "min_curve_radius_mm": 134.7,
+   "no_hose_surface_crossing_count": 56,
+   "scope": "One static pose, free curved span only, excluding mated collars. No robot trajectory or pressure checks."
+  },
+  "j6_delta_mm": 3.05e-05,
+  "scenes": 1
+ },
+ "05-J6与16外径管夹.blend": {
+  "title": "03   /   R 向花嘴滑合",
+  "count": 2,
+  "parts": [
+   "wrist_Q",
+   "wrist_R"
+  ],
+  "max_export_delta_mm": 3.8e-06,
+  "all": [
+   {
+    "title": "01   /   预放 R",
+    "count": 1,
+    "parts": [
+     "wrist_R"
+    ],
+    "max_export_delta_mm": 3.1e-06
+   },
+   {
+    "title": "02   /   管到根部后再放 Q",
+    "count": 2,
+    "parts": [
+     "wrist_Q",
+     "wrist_R"
+    ],
+    "max_export_delta_mm": 3.8e-06
+   },
+   {
+    "title": "03   /   R 向花嘴滑合",
+    "count": 2,
+    "parts": [
+     "wrist_Q",
+     "wrist_R"
+    ],
+    "max_export_delta_mm": 3.8e-06
+   },
+   {
+    "title": "04   /   沿软管看长边方向",
+    "count": 2,
+    "parts": [
+     "wrist_Q",
+     "wrist_R"
+    ],
+    "max_export_delta_mm": 3.8e-06
+   }
+  ],
+  "scenes": 4
+ },
+ "06-轻量四孔电机座.blend": {
+  "title": "40   /   背面 · 螺丝和垫条",
+  "count": 12,
+  "parts": [
+   "C",
+   "E",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "V1",
+   "V2",
+   "V3",
+   "V4",
+   "Y11",
+   "Y12"
+  ],
+  "max_export_delta_mm": 7.6e-06,
+  "scenes": 41
+ }
+}

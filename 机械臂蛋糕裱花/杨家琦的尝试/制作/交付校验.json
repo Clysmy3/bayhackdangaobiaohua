@@ -1,0 +1,1587 @@
+{
+  "title": "同一笔",
+  "credit": "D17 莫比乌斯队 · 未来家居裱花",
+  "type": "AI 生成影像与三维合成概念片",
+  "package_files": [
+    "同一笔-现场字幕版.mp4",
+    "同一笔-封面.png",
+    "同一笔-首尾帧总览.jpg",
+    "首尾帧/01-首帧-她翻开家里的旧册.png",
+    "首尾帧/01-尾帧-纸上的空位.png",
+    "首尾帧/02-首帧-她选花.png",
+    "首尾帧/02-尾帧-确认构图.png",
+    "首尾帧/03-首帧-两只花嘴.png",
+    "首尾帧/03-尾帧-同一个收腕动作.png",
+    "首尾帧/04-首帧-一半手稿，一半蛋糕.png",
+    "首尾帧/04-尾帧-窗光落在完整的蛋糕上.png",
+    "首尾帧/05-首帧-接镜.png",
+    "首尾帧/05-尾帧-传下来的一笔.png"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 3794,
+      "sha256": "1fb2a33095d787bbb8927dd6b99cc73bd09166b2ae8543a82e705723339be9e1"
+    },
+    "同一笔-分享版.mp4": {
+      "bytes": 30307942,
+      "sha256": "91a8bcd3824551d3d4adf5981e7106ea7fc6df9719fda8979d1103511e3a813f",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "frames": 720,
+      "duration_s": 30.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709",
+      "audio_codec": "aac",
+      "audio_hz": 48000,
+      "audio_channels": 2
+    },
+    "同一笔-封面.png": {
+      "bytes": 3257386,
+      "sha256": "b713c4bb86009dc63c9bb3058e31b36af5188ac3d0044eefe2288471e7bd2c51",
+      "width": 2048,
+      "height": 1152
+    },
+    "同一笔-提交包.zip": {
+      "bytes": 75116831,
+      "sha256": "f4fa12933ce48fb03349e230ec4419ad8788bd71c38f9e03f7b61e7441ac484a"
+    },
+    "同一笔-现场字幕版.mp4": {
+      "bytes": 38947476,
+      "sha256": "c3ed6779e5af3ea4f00928e665a811386bb7df45bd4060c63ed57010b64b6255",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "frames": 720,
+      "duration_s": 30.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709",
+      "audio_codec": "aac",
+      "audio_hz": 48000,
+      "audio_channels": 2
+    },
+    "同一笔-首尾帧总览.jpg": {
+      "bytes": 1819701,
+      "sha256": "60dfa3d7dd944f12536609c1b968ed1bd08bc3a92ce0f7e804d35bb5b7747f61",
+      "width": 1780,
+      "height": 2814
+    },
+    "同一笔.mp4": {
+      "bytes": 81024241,
+      "sha256": "ee329ccfd6d99c3dec1cf6d5d73dd086f7c97572220ce47c56a34915217f6147",
+      "codec": "h264",
+      "width": 2048,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 720,
+      "duration_s": 30.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709",
+      "audio_codec": "aac",
+      "audio_hz": 48000,
+      "audio_channels": 2
+    },
+    "同一笔.srt": {
+      "bytes": 136,
+      "sha256": "c12de0e18ca9338354301ceed2069aba309a5804f6c484a84b4080928dce0e26"
+    },
+    "首尾帧/01-尾帧-纸上的空位.png": {
+      "bytes": 3318822,
+      "sha256": "c3a8d032c9cb15980677d21c1a8c34c3a7cff448e8c612cc2bace1bc25614a2b",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/01-首帧-她翻开家里的旧册.png": {
+      "bytes": 3380799,
+      "sha256": "0dbd2d40e4e7941c21586ac8764527c604061ace7343274f73a19d55ff2f31d7",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/02-尾帧-确认构图.png": {
+      "bytes": 3273593,
+      "sha256": "de05ff13b7ab43955ab425762208d27eeedfe093c3e39009d9d65500c442984f",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/02-首帧-她选花.png": {
+      "bytes": 3338726,
+      "sha256": "0889ef1a528d85a4cd4910cfbf4edba58784b4f304c7f088446b948942fa31ba",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/03-尾帧-同一个收腕动作.png": {
+      "bytes": 2996372,
+      "sha256": "1f963897f01c3d77528cd40ce601484ff0074b2f541bf10c03fc01722ede0b21",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/03-首帧-两只花嘴.png": {
+      "bytes": 2962662,
+      "sha256": "0f2994c53118e5e1917abaefd1798b62395b4da890ee408eec98215912d8cce1",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/04-尾帧-窗光落在完整的蛋糕上.png": {
+      "bytes": 2836100,
+      "sha256": "88b0f51e4af2a8d0c844e2ffdcbfc337bde65aab25098da7334770f9ab2505b1",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/04-首帧-一半手稿，一半蛋糕.png": {
+      "bytes": 3288366,
+      "sha256": "83eff2c8672bbee003aeafff90f0e81893834d8b96179c25208ef01161b8d076",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/05-尾帧-传下来的一笔.png": {
+      "bytes": 2858734,
+      "sha256": "cf3054bfcc9ba119f98c15d754fbec31241981d51a931a023a46b78c35121d01",
+      "width": 2048,
+      "height": 1152
+    },
+    "首尾帧/05-首帧-接镜.png": {
+      "bytes": 2836100,
+      "sha256": "88b0f51e4af2a8d0c844e2ffdcbfc337bde65aab25098da7334770f9ab2505b1",
+      "width": 2048,
+      "height": 1152
+    },
+    "参考图/01A-工坊手稿.png": {
+      "bytes": 3798545,
+      "sha256": "f9e866d6d3651ab8323d43a70923d96c57b698f828d076b6c7ece2fa2b2abf2a",
+      "width": 2048,
+      "height": 1152
+    },
+    "参考图/01B-泛黄手稿.png": {
+      "bytes": 3726149,
+      "sha256": "8d34ecb1555a6a9c42459803b6109de02c6815f740fb3587718a62dba1353d3e",
+      "width": 2048,
+      "height": 1152
+    },
+    "参考图/02-俯拍蛋糕.png": {
+      "bytes": 1467468,
+      "sha256": "fd734a8ec73499a12bac10f60ec66f6fc83f7746781c646bea8f20bb78453f61",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/01-双人定妆原图.png": {
+      "bytes": 2411679,
+      "sha256": "1c325b661b3fe1e99367ebd0c03fe4d854c3420a5521ec2c0d091eed6750da2f",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/02-旧册展开原图.png": {
+      "bytes": 2358652,
+      "sha256": "feb151458ba259a7a08eee6e0fa1503b234a0fc8bac989e17de53d162e388cee",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/人物动作/01album.mp4": {
+      "bytes": 4159793,
+      "sha256": "e9965fb3074899273e7b62bfa19c442f7d1befce334f0b14be8cd19de73abb31",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 61,
+      "duration_s": 2.541667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/02draw.mp4": {
+      "bytes": 3780339,
+      "sha256": "296afef6aa55e5f9afb92faacb491c2a34151b8dbd026b83e3e34662b95bbb2f",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 61,
+      "duration_s": 2.541667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/03pen.mp4": {
+      "bytes": 2782074,
+      "sha256": "8dc0fd752cc612f754055f9cdab6e08432cf952e0a4cda9763203a1479efa732",
+      "codec": "h264",
+      "width": 768,
+      "height": 864,
+      "fps": 24.0,
+      "frames": 53,
+      "duration_s": 2.208333,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/04touch.mp4": {
+      "bytes": 2655310,
+      "sha256": "089115d89c392c234b6622ce99aa33461bf5ec5b175a5315a6a6f592ffacc1e9",
+      "codec": "h264",
+      "width": 768,
+      "height": 864,
+      "fps": 24.0,
+      "frames": 61,
+      "duration_s": 2.541667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/05set.mp4": {
+      "bytes": 3356855,
+      "sha256": "b77f880a552ac8888bdd19d893403d57e9ef4a5866a644a9043ef5144bd0272c",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 49,
+      "duration_s": 2.041667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/06raise.mp4": {
+      "bytes": 4422912,
+      "sha256": "cde3af7e45b0e09500b3d1764a0b077d60b2f9ae2d714a7120c842292770e03e",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 61,
+      "duration_s": 2.541667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/06tap.mp4": {
+      "bytes": 3141494,
+      "sha256": "449d84f9e2a25ca7906d7dd01f1b3c5f602a2d267871ea8bd033da4bd0e7dce9",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 49,
+      "duration_s": 2.041667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/07position.mp4": {
+      "bytes": 4388029,
+      "sha256": "3748419a310c27bb54d98e30a697015ae3f23ea97e2d6bc6a8b1448228baf7d1",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 69,
+      "duration_s": 2.875,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/08paper.mp4": {
+      "bytes": 5286901,
+      "sha256": "6d46721ddb03558145a5f1ac1d2bc0880b04236c24e450bfde52f8f011c25421",
+      "codec": "h264",
+      "width": 1280,
+      "height": 720,
+      "fps": 24.0,
+      "frames": 97,
+      "duration_s": 4.041667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/09glance.mp4": {
+      "bytes": 2687196,
+      "sha256": "40201c5f2180e3e32794918f8aa43239ad2f2737afacf339ca849e471d0b5664",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 61,
+      "duration_s": 2.541667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物动作/19still.mp4": {
+      "bytes": 2988019,
+      "sha256": "dff444dc9b6012eb8d3e16656b5546519888dbb4b61bb5f2c5594851f1a1b7ce",
+      "codec": "h264",
+      "width": 832,
+      "height": 944,
+      "fps": 24.0,
+      "frames": 61,
+      "duration_s": 2.541667,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物近景/住宅-机械腕.mp4": {
+      "bytes": 4571500,
+      "sha256": "785c2597d4b244ea1f377958cc2bf3a5a360f8a66585bb5b7e774b09942f81d7",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 60,
+      "duration_s": 2.5,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物近景/字幕-1.png": {
+      "bytes": 59536,
+      "sha256": "6271ca28896d545eaebf3c82ffa54d47489e09db89c19abf58310270d14bd6bb",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/人物近景/字幕-2.png": {
+      "bytes": 59323,
+      "sha256": "01d969b22f94faf53365c507fcf53da3ae30c906a2e7a388bef463d15b49b58f",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/人物近景/工坊-握袋.mp4": {
+      "bytes": 4221469,
+      "sha256": "ee9617e90d34e6ce4f2075045629a2366d61ac01771fe43dc35710f3b5c252c5",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 60,
+      "duration_s": 2.5,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/人物近景/第二枚-同步收腕.mp4": {
+      "bytes": 8877341,
+      "sha256": "e5a07a27c0c76d8be75140a0537e0d966b46f8fccb92e1ca8df7edabb76ee465",
+      "codec": "h264",
+      "width": 2048,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 60,
+      "duration_s": 2.5,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709",
+      "audio_codec": "aac",
+      "audio_hz": 48000,
+      "audio_channels": 2
+    },
+    "制作/分轨/01-住宅翻册.mp4": {
+      "bytes": 7812653,
+      "sha256": "c8368f0b0ba5b645d3994191a434853d8ed6c9ff633c423813d409d8adeb14c2",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/01-工坊落笔.mp4": {
+      "bytes": 8050217,
+      "sha256": "415f5ff6f01cb3ac5b767c994a7647c1ab703029152b4a3f285e806f461eb5b2",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/02-住宅构图.mp4": {
+      "bytes": 7167569,
+      "sha256": "54dde6c0635ac6fa536ec257177f53751b343d73c63f14a74d10c9aa51f88830",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/02-工坊起袋.mp4": {
+      "bytes": 10906056,
+      "sha256": "745306c8567bc4913b5326d74a08fb5e925b1e65b8962b4a28ce20d8a9727a69",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 120,
+      "duration_s": 5.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/03-住宅微距.mp4": {
+      "bytes": 17548932,
+      "sha256": "2014f4d5d7c3823e54dbd27720bc58fefe4581982ae36259951fced5e932b2f7",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 240,
+      "duration_s": 10.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/03-工坊微距.mp4": {
+      "bytes": 18395444,
+      "sha256": "06790010f23a119f7ccba273ae48d3dcb5bf68733caa4fbd00fd6509fe31ee52",
+      "codec": "h264",
+      "width": 1024,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 240,
+      "duration_s": 10.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/04-手稿与蛋糕合屏.mp4": {
+      "bytes": 22746943,
+      "sha256": "e275cadbf74b0905c9376a64577648334d8affd33fd6396f8583b1a88358c1be",
+      "codec": "h264",
+      "width": 2048,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 144,
+      "duration_s": 6.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/05-手稿落桌.mp4": {
+      "bytes": 14049279,
+      "sha256": "f2de33b21f67e5515fda333aa6a81eb3c0c47ab08054e10780855fb7284859d4",
+      "codec": "h264",
+      "width": 2048,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 96,
+      "duration_s": 4.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨/B601-RS-五枚贝壳全景.mp4": {
+      "bytes": 24454036,
+      "sha256": "25265e5fa26027f4655fcc7413bdbdc4ca596693b2cdf5d7bfc802b1c1dded6f",
+      "codec": "h264",
+      "width": 2048,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 375,
+      "duration_s": 15.625,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709"
+    },
+    "制作/分轨重剪.py": {
+      "bytes": 2663,
+      "sha256": "1410c58f15c1c77f3f20479457dd9732135126352d9124c83b2a3167a60a3609"
+    },
+    "制作/同一笔-10至26秒动作预览.mp4": {
+      "bytes": 31784393,
+      "sha256": "19989a3d10de14929348a01cf17ae1915fd6504ff76d5bdb65e3224edeb2e31c",
+      "codec": "h264",
+      "width": 2048,
+      "height": 1152,
+      "fps": 24.0,
+      "frames": 384,
+      "duration_s": 16.0,
+      "pixel_format": "yuv420p",
+      "color_space": "BT.709",
+      "audio_codec": "aac",
+      "audio_hz": 48000,
+      "audio_channels": 2
+    },
+    "制作/同一笔-剪辑工程.blend": {
+      "bytes": 88909,
+      "sha256": "6c9e5fb05d09a7850e0ecbe548807aa038a1ee27dcefbfa8363c4a9593e9e110"
+    },
+    "制作/同一笔-现场剪辑工程.blend": {
+      "bytes": 89687,
+      "sha256": "e79fe497d61d95d96ff74bc75948a8dbc4ee0bc46830f8a441e459f6ddd09d9c"
+    },
+    "制作/声音/01-祖辈.wav": {
+      "bytes": 417644,
+      "sha256": "dc337ce7b8a669de12677fda7404a23bf9ba0b2ab7676d5dea22ec599cdf0258"
+    },
+    "制作/声音/02-最后一笔.wav": {
+      "bytes": 390284,
+      "sha256": "b1b462747a2c860f0de945c2083e2cbd58501dd5a8a0f84a1b6d9a4ebde0a466"
+    },
+    "制作/声音/动作及环境.wav": {
+      "bytes": 5760044,
+      "sha256": "20bf88820c3a5f21b71786eeba7e2cc97bb8d545228a3e8b143b9c3c6883fe01"
+    },
+    "制作/声音/同一笔-合声.wav": {
+      "bytes": 5760044,
+      "sha256": "e6e573bf6cc6eccbeb8c0b89ee82751b48973fe0bbee900fdeb87c7154f6129d"
+    },
+    "制作/声音/旁白.wav": {
+      "bytes": 5760044,
+      "sha256": "fd91d7a2173bdbdfae535b5017954e920a52271b1b533c354710bf5d51fe33c2"
+    },
+    "制作/声音/首尾配乐.wav": {
+      "bytes": 5760044,
+      "sha256": "e55f1c35c4951b39aee19f0fa0399a3285799dff91cfc0497bee48183a46bf86"
+    },
+    "制作/字幕图层/01-年代.png": {
+      "bytes": 25095,
+      "sha256": "c17dee7a2ed55ec56906b4a89337c4a1c018b59e681f98917b5775680dd4cc34",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/字幕图层/02-片名.png": {
+      "bytes": 46359,
+      "sha256": "2eea510893ad4de87d72ddb0274039924d8a6a7eb7e14395077a12fe6cbc78dc",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/字幕图层/03-队名.png": {
+      "bytes": 16855,
+      "sha256": "7aee2314a34434a6145fe51552f14ba0b14bd34f9cd6d1f453db6aaaea19759b",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/工程/arc.py": {
+      "bytes": 8342,
+      "sha256": "8a537f67c2d5422ef2b8f15a6559b6b63bb0ad712a99073c21c94307c82bab9d"
+    },
+    "制作/工程/bake.py": {
+      "bytes": 6957,
+      "sha256": "8c66406bd80648a8a89281028cee070117a454729ef5ad17fcad678120b6895c"
+    },
+    "制作/工程/branch_stage.sh": {
+      "bytes": 421,
+      "sha256": "5424559940e0528d41de8d3b959fc2474be41534d636163b9b9467d98dc2aa82"
+    },
+    "制作/工程/buildblend.sh": {
+      "bytes": 575,
+      "sha256": "d8cec857a68e7d074d20395d1c905d1c572a062af1f61df0ceb53eb3458e4cf1"
+    },
+    "制作/工程/buildstage.py": {
+      "bytes": 1943,
+      "sha256": "7478aeb71900773b3a0c29d5c4d8295bcc6ab7f1e9c6e3153b20814b33977494"
+    },
+    "制作/工程/calib.py": {
+      "bytes": 3321,
+      "sha256": "26abbcf2c69418a15d907626b44637b80026057f8ea31e93fda7d33c35be8f54"
+    },
+    "制作/工程/cast.sh": {
+      "bytes": 333,
+      "sha256": "6c7be976cb4f19818d33280d8346494611bc2b6fcc1fcd12833311f125b0371c"
+    },
+    "制作/工程/checkshow.py": {
+      "bytes": 2062,
+      "sha256": "30f88f0cf3190b54878e7ab75eb083c18729e3a8c8a830a5fc47ac6a5af42530"
+    },
+    "制作/工程/checkvolume.py": {
+      "bytes": 820,
+      "sha256": "bcd369ccf9c7311837c9ca3b1bc188e9d5367179616c8dfc4af7d3bf065cd233"
+    },
+    "制作/工程/cinema.sh": {
+      "bytes": 494,
+      "sha256": "f8054d3a7c19192d021faf9aa3c18d219c93f960e38b06c5b88d81bfca6877f3"
+    },
+    "制作/工程/conform.py": {
+      "bytes": 5323,
+      "sha256": "8b88dd66cae950d04d7deeb4c33c228b77e619e53c61684ff0245431de97eb24"
+    },
+    "制作/工程/deliver.py": {
+      "bytes": 1205,
+      "sha256": "2342b040ca301a4a479986cd9ef9668c1865e9f16a11169379fa540b0880817e"
+    },
+    "制作/工程/editfilm.py": {
+      "bytes": 5683,
+      "sha256": "7e0d3a1d96229647734184db9a695a65b0bcda97491baa2de7f9dabb2d3a3a96"
+    },
+    "制作/工程/exhibit.py": {
+      "bytes": 1278,
+      "sha256": "c0f469f7c9be1106a679d29eab6f03a6b90318cd4ccd97ea28abbe92af48cc12"
+    },
+    "制作/工程/fifth.png": {
+      "bytes": 28083,
+      "sha256": "fdb4a0c6955cedb1b6ef2ebc19b9f3644b017ba9f5c068be4667855fd28f869d",
+      "width": 2320,
+      "height": 1120
+    },
+    "制作/工程/footage.py": {
+      "bytes": 2248,
+      "sha256": "9b1a54f30224c1d933fe7dac06cae348ad9f901e1bdf379d4e306f19e4050c13"
+    },
+    "制作/工程/gallery.py": {
+      "bytes": 900,
+      "sha256": "300e629e6d57e175cb81f5163239f68784d8d9580b1d9bbdb73f89ec03f24fca"
+    },
+    "制作/工程/gear.sh": {
+      "bytes": 183,
+      "sha256": "0f9f8ba2be0f3cd48e0fc6805984032408a6712906885a14f0e682eb533a6f3c"
+    },
+    "制作/工程/gestures.py": {
+      "bytes": 9436,
+      "sha256": "27c7f282ec8152109c9c7f5708ec0d969a3c0d92b705c155f675beebd4fd1b1e"
+    },
+    "制作/工程/img/album.png": {
+      "bytes": 2728945,
+      "sha256": "2d3ac0d38b3c6833287290174704c07b35da3aba53bd6cc4ee51a544529965a2",
+      "width": 1182,
+      "height": 1330
+    },
+    "制作/工程/img/earlier.png": {
+      "bytes": 2036280,
+      "sha256": "2a29367a36a58544797cf4c36dce93f5bc6e927a431746af9c34e7e590998691",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/finger.png": {
+      "bytes": 701578,
+      "sha256": "1c6c02b26d14c358a939f12f33b23e1789db06a8086ff0e46095391877cf7796",
+      "width": 831,
+      "height": 941
+    },
+    "制作/工程/img/hands.png": {
+      "bytes": 1588511,
+      "sha256": "43d06fd71d15d78033c7a7eb0d9918b8b1c8c8b6169e51bb8c4877894554a2ff",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/hero.png": {
+      "bytes": 2019946,
+      "sha256": "94fe881dfcd28254b881c8132124fa2a07245afd1521ce10364913da4c45e989",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/macro.png": {
+      "bytes": 2030381,
+      "sha256": "b019195af5b7bc88f61031724fd278da74c8727053db1451b4911c431e6900fa",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/macroA.png": {
+      "bytes": 2137531,
+      "sha256": "0df8a2fcc0df3c3e3be2b55e071efc09bf0cbe605adb2e034710743dbacdbfe0",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/macroB.png": {
+      "bytes": 2166220,
+      "sha256": "04d4a163559d2a2ba12426d67d9ec6d2ef5915e20fc79249aef33401bf3eb682",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/pen.png": {
+      "bytes": 765437,
+      "sha256": "c9dd96bcde238b06c52de36f5edffc9dca535e717dadee2a7603f84f4f7f01c3",
+      "width": 833,
+      "height": 941
+    },
+    "制作/工程/img/pick.png": {
+      "bytes": 2382357,
+      "sha256": "8f0b987f5c443202fc2ceaf5c9c7bc78f2502afcff5c29ef9106a6e7bdf84bca",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/picked.png": {
+      "bytes": 2357215,
+      "sha256": "0d10b50ac25c7233c2d68a0abf78ce5c304dd12887bf713fb6551e8ef5958a91",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/piped1.png": {
+      "bytes": 1157653,
+      "sha256": "7a3087979cf9076cc0910ec4257140707de51f37e1d4157313ee2cadb8309229",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/img/piped2.png": {
+      "bytes": 1124360,
+      "sha256": "d71a03f905d9d9eeec74ba312aac69434fc3381be78ccd802977fb01a46b1ff9",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/img/practical.png": {
+      "bytes": 2747757,
+      "sha256": "0e55964a0c941538fbcd2d87e79b56a1f701617bd6624dc3be3852eafc59eee4",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/prep.png": {
+      "bytes": 2211204,
+      "sha256": "1d52a5e1ab40b34417348574ac0d0c548251cb067220261656fe79fbbf0eabf9",
+      "width": 1182,
+      "height": 1330
+    },
+    "制作/工程/img/smile.png": {
+      "bytes": 2074298,
+      "sha256": "551bb115406349cbffc645386c97e874dd9549b1cc4a2e65b482a95330ae9e5c",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/img/tabfull.png": {
+      "bytes": 1720704,
+      "sha256": "63c5db23ff5a043346c39a50f33819dfc6bbf58cf0fcf7d3098853efc3aafe58",
+      "width": 1182,
+      "height": 1330
+    },
+    "制作/工程/img/workshop.png": {
+      "bytes": 2339011,
+      "sha256": "610f13f621032e6d6643644fc82e2548d2eb43409e33d413cd558d699bf8db8a",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/工程/ink.png": {
+      "bytes": 401951,
+      "sha256": "dc6bae5ef32c52f4f64f265e58d01b4d97fb399b234d890fc0508fe364aea5ca",
+      "width": 2320,
+      "height": 1120
+    },
+    "制作/工程/interface.py": {
+      "bytes": 6407,
+      "sha256": "cb134830086abec3fc1b1e31872352d94087505c16210974aecc54c6dd71440d"
+    },
+    "制作/工程/matched.sh": {
+      "bytes": 172,
+      "sha256": "58a887176f1a08c32dffccacb8d98bc0a6c7bcae52f650659af1656ee7538052"
+    },
+    "制作/工程/mix.py": {
+      "bytes": 7966,
+      "sha256": "117de958cef6114fd7c478570f24a034a1ff24e09c4f62bf60cba6db8bad4633"
+    },
+    "制作/工程/mux.py": {
+      "bytes": 2706,
+      "sha256": "a8a9382622f45a9be1429dccc822d61dd91d3fe9f9ca4c3bf9f43494a7551d2b"
+    },
+    "制作/工程/pair.py": {
+      "bytes": 6878,
+      "sha256": "e71ee3d5f237425a7a2f40861519bab44bf9f0a195fa390b59bc40f0a9af09f7"
+    },
+    "制作/工程/paper0.png": {
+      "bytes": 3609386,
+      "sha256": "eb61336b69c1cc9437540ef928b9e4ecf9f6a25b85fd351074dae04651afc4b5",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/工程/paper1.png": {
+      "bytes": 3541985,
+      "sha256": "31a846395d46492e23117bdd7d2efb97ef68638dfa087c41248f24118f6644ab",
+      "width": 2048,
+      "height": 1152
+    },
+    "制作/工程/plates.py": {
+      "bytes": 1011,
+      "sha256": "787a3c96af69fd41f78cf84672eb50a23a585710ab901e0c8d3e4668b4fc431d"
+    },
+    "制作/工程/post.py": {
+      "bytes": 9720,
+      "sha256": "d8298a3e585627d7dbc8ecad6e66dc65b2eb38b05d0157cd06cf8aa9cb5ad5a2"
+    },
+    "制作/工程/product.py": {
+      "bytes": 3651,
+      "sha256": "2f1601bf1a3678c7ae71ce8eb197d30336976feec0bf3588e98ff614a80dda26"
+    },
+    "制作/工程/props.sh": {
+      "bytes": 250,
+      "sha256": "1eba6999468ed119ae570809baf0ed8cf55ac54d982d5a9e81048bfde36420d1"
+    },
+    "制作/工程/qc.py": {
+      "bytes": 4936,
+      "sha256": "13975dba8d128bcc38d54ba2f839011687725ea4c2ad54f2f046e4ba91fd3201"
+    },
+    "制作/工程/renderstage.py": {
+      "bytes": 14137,
+      "sha256": "ab3033a4107b38c4c1b47fb1617290281d895b733b7e20ad4dbf4d48bac7f2be"
+    },
+    "制作/工程/requirements.txt": {
+      "bytes": 127,
+      "sha256": "7e9a10987545dbf432e56c5523b675232533efc2dc719d69bd74b859f9328bbf"
+    },
+    "制作/工程/restore.py": {
+      "bytes": 908,
+      "sha256": "1d2461304742678abc4bae2d0b838c418743e5935c44ddab824bf20a62e84ac2"
+    },
+    "制作/工程/retouch.py": {
+      "bytes": 514,
+      "sha256": "d70b3ff67bba9906fbac3098aaca7a8303f8890418d73e0ea5c161130daf4f9f"
+    },
+    "制作/工程/rigfilm.py": {
+      "bytes": 3443,
+      "sha256": "95b877d0b4a39d5f6a6fb03d8fb53e64fddbc794f916fa7ac17aa32b98bd2f91"
+    },
+    "制作/工程/run.sh": {
+      "bytes": 3627,
+      "sha256": "9adc893c038393f2dcf46bc0f0f6abf0bdff8141d14d802735b1107bd3d32529"
+    },
+    "制作/工程/script.py": {
+      "bytes": 6216,
+      "sha256": "d663ee70f52cbc592c701d6bbaa65bdaf15156f3758c0f8ed8bf7255074c2bcc"
+    },
+    "制作/工程/sketch.py": {
+      "bytes": 7977,
+      "sha256": "a52ac22b6074c9db42e3b2cbb20d111874530d73db177a9e74bce5e3b01881be"
+    },
+    "制作/工程/sound/a.wav": {
+      "bytes": 208844,
+      "sha256": "c43cdb18c771451211633f93e00296c26e9648123ab5354f999cbcb8878a6544"
+    },
+    "制作/工程/sound/b.wav": {
+      "bytes": 195164,
+      "sha256": "83f0170b4b370643b4b44018dca72b012f975f2db176e3ed59bed70c0e61287d"
+    },
+    "制作/工程/sound/q1.wav": {
+      "bytes": 349484,
+      "sha256": "0872c106c22857de9a4df61839a9bd33525ba353a93c2578ea9412a45b912e56"
+    },
+    "制作/工程/test_bake.py": {
+      "bytes": 1560,
+      "sha256": "aa8775c89cf713b0ceaa8a1e98e044c56e3101361747628fddd661b9f51f73c4"
+    },
+    "制作/工程/timeline.py": {
+      "bytes": 6029,
+      "sha256": "0bc27d53f2b9f6e79601c60d01bf98c90e584226ac54a1e999e5f07d0b46be93"
+    },
+    "制作/工程/track.py": {
+      "bytes": 5734,
+      "sha256": "ce9a0006457eeed78c1f17008d501697d1db1552ccda8491f7115f4ebc91f8ad"
+    },
+    "制作/工程/tracks/01album_camera.npy": {
+      "bytes": 4520,
+      "sha256": "34f3d72093db123cbe1de4b5aaeb6cc51be3a0305bb5df79fc7e58c2ff737979"
+    },
+    "制作/工程/tracks/01album_paper.npy": {
+      "bytes": 2080,
+      "sha256": "df576bf8507115d05d4703e23fc96f42d0e6429dd95cf30bd4d6ea8e41a534f3"
+    },
+    "制作/工程/tracks/02draw_camera.npy": {
+      "bytes": 4520,
+      "sha256": "d8d62d142f3883f3a3cdc87cd9af4d96ac1ae26c80e2b07208f9dc58da25296b"
+    },
+    "制作/工程/tracks/03pen.npy": {
+      "bytes": 552,
+      "sha256": "b34c98df39dd0fc406d16c1814e7c353d9f3291037004661866f88d3fed0d174"
+    },
+    "制作/工程/tracks/04touch.npy": {
+      "bytes": 616,
+      "sha256": "68f118ddd7f210176f45d212c25c6ba96e6b79f2b5726f1ec6d0237862afe585"
+    },
+    "制作/工程/tracks/05set_camera.npy": {
+      "bytes": 3656,
+      "sha256": "f84cb200928fd35504dcc500ede5b6b058ee4796910154a26c30a6ac6f4b2d3c"
+    },
+    "制作/工程/tracks/06raise_camera.npy": {
+      "bytes": 4520,
+      "sha256": "c043dcfe612a2d8391c83a77cee00efe2cbdbf907d3474f00e7f6f0fe190ccde"
+    },
+    "制作/工程/tracks/06tap_camera.npy": {
+      "bytes": 3656,
+      "sha256": "f55206f176b8f841766973350a1825bf1ff4d467f7503829d56d028df05d2ec7"
+    },
+    "制作/工程/tracks/06tap_tab.npy": {
+      "bytes": 1696,
+      "sha256": "60b04e00de1ec99672c699285698647b9bfeb620d355b9ad615dde8dfe4b3d44"
+    },
+    "制作/工程/tracks/07position_camera.npy": {
+      "bytes": 5096,
+      "sha256": "a4d4a3e460a5cfc5770fb52f4f722036494990cea0ae12590c19efd094c15c14"
+    },
+    "制作/工程/tracks/08paper_camera.npy": {
+      "bytes": 7112,
+      "sha256": "efaaed70a4387c8f0b10575fdd7f1bca642abfb75410e28e6e930252f902abbd"
+    },
+    "制作/工程/tracks/08paper_edges.npy": {
+      "bytes": 3232,
+      "sha256": "03a1c2035c654f4a4480d507f2435d0bc31487cda333a212fa25706e6f87a02f"
+    },
+    "制作/工程/tracks/08paper_paper.npy": {
+      "bytes": 3232,
+      "sha256": "eac4f6012a7d47d0c9ebe1c41cc8281714c3d60485da4ad5ad4b0bbbe449e262"
+    },
+    "制作/工程/tracks/clear.png": {
+      "bytes": 1031534,
+      "sha256": "743cb3f61bc294fa414a87cf299d62e4cc2588807919515403b24cc4ff2e8585",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/00.png": {
+      "bytes": 16029,
+      "sha256": "7cdba86bedd788acaae8ab3d49d2b9e5f56489bdd799ae0d862e6248d2de8df4",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/01.png": {
+      "bytes": 16234,
+      "sha256": "fe1d91e02f9e404d18ae5b392c42b9a77d6a5c8d71351830899fa95174902601",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/02.png": {
+      "bytes": 15892,
+      "sha256": "6393d1bee4338f31457899f7797adbe333803a9b0acdf4e117209ffcbcc46707",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/03.png": {
+      "bytes": 16393,
+      "sha256": "d48371f1401157aa6036e5d45546fd0478d7b44f918febbc17833dfa00f8f86a",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/04.png": {
+      "bytes": 16353,
+      "sha256": "6cbbfb71882533524de2623d336c3ec938715c4c55a552a2b23cc185f8602c69",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/05.png": {
+      "bytes": 15998,
+      "sha256": "545657f1813bd542d472193ba3a070c2bd50b6969441a6303adc29b7aae67af0",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/06.png": {
+      "bytes": 16230,
+      "sha256": "f5d11c6c9d9bb981f787a21cd8c78556178840241f44c1bfd228fabdd2db9745",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/07.png": {
+      "bytes": 16501,
+      "sha256": "acb23ecd9e19ad6dca0dbc0978d955b343f325888cdf0dd8533059bb0b78c6f6",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/08.png": {
+      "bytes": 16553,
+      "sha256": "917307096ad4bc9108a58d9b9f0382e019f850f558832f2d4a9662930b349e40",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/09.png": {
+      "bytes": 16304,
+      "sha256": "be7d604be85b3e84557b7312a2bce430e1681a24ab8d6868a43d30da8a9ec47a",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/10.png": {
+      "bytes": 16472,
+      "sha256": "aefc44d16df35b0b5e864f7c6491067f192b097cbd1f6355baf95411abdd5917",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/11.png": {
+      "bytes": 16478,
+      "sha256": "47ffd053fac4ef70f08c580e8a9ba691d1c72a019e7fe68e4db7045ec6fbb9ff",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/12.png": {
+      "bytes": 16777,
+      "sha256": "3892dec2feff8689bb45237762d6dd88016e9361b46901aee7426dfbb39fe761",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/13.png": {
+      "bytes": 16967,
+      "sha256": "bccaef5c3ef359d0f9229436cd92d48be4c2037efa6bfcedf77cc5836b23fc58",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/14.png": {
+      "bytes": 16653,
+      "sha256": "3ffee9bf53d0268fbd3df0eaeec21fbd86bd0cfd10d6e28c9c1ca17589f4dbbd",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/15.png": {
+      "bytes": 16750,
+      "sha256": "fec2f5b0970c7fe696834b00acc27d9b6446048529a8c681f3359b66a1f6be18",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/16.png": {
+      "bytes": 16919,
+      "sha256": "e757f27f67e2f926af21c9d4478eab075cc3d55df1a0850ef9fef4d8c76eaba7",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/17.png": {
+      "bytes": 16881,
+      "sha256": "df8a4fee1b0f4461ed3a1c308498a7a18682a16f7b425e43fe61288b86a1b372",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/18.png": {
+      "bytes": 16434,
+      "sha256": "eab98cb67f392b277ea262f0788b638a05b6bc3437c1530db87f157ff0e5c63c",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/19.png": {
+      "bytes": 16914,
+      "sha256": "442d750b96a9898e8016fe7538b920df1eec289f05f14b386da8c57b427bfd57",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/20.png": {
+      "bytes": 16713,
+      "sha256": "f5e0b4b85d64dc86facc39cbb7aee90ebfd64a5282c46a1bda51ca46b50acd48",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/21.png": {
+      "bytes": 17157,
+      "sha256": "176cb89a110aa096917d31d5d99b7289df14879bbf2c21db06e4e77172927222",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/22.png": {
+      "bytes": 16938,
+      "sha256": "de01413645c104120a5f1a86416f432dfa4116bcf894747621279f3805bfa774",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/23.png": {
+      "bytes": 17110,
+      "sha256": "d19fc011a8d9b77a57e465d75c29d3047b6735985e952b82678efe03e754f0af",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/24.png": {
+      "bytes": 17017,
+      "sha256": "90c4eeaa7edb62b303b61b1df48ae30ddb4c447dad0055418b6e477f68083bf8",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/25.png": {
+      "bytes": 17040,
+      "sha256": "7f3389d91219e6de8967a0a964b3d1cfb91103ccd10e1582150ea5c35e126291",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/26.png": {
+      "bytes": 16955,
+      "sha256": "f54413b2142f6d31cc568c69539e3101733c2d45744f4dbf80fd1dc0521d4d7d",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/27.png": {
+      "bytes": 17122,
+      "sha256": "03e2cd9ca41a027f043fc282bd3ae1881182f20c32bab1c7275179979ee7e3b7",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/28.png": {
+      "bytes": 17066,
+      "sha256": "a945b6ca8eb285c0ea1175f7159cb698609ba39f37a20bb416b5b6f2830835ad",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/29.png": {
+      "bytes": 17027,
+      "sha256": "e579165115a9c744dedf53fd84995bd498159098ebac1ce7997476ace077fc47",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/30.png": {
+      "bytes": 16698,
+      "sha256": "522bd519f88c1e3a1041ff770c9f6f43e4a4d8d93c18bc7f4dcab2cc018be7a7",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/31.png": {
+      "bytes": 16863,
+      "sha256": "d230cfcbaf115affa184e3df3b337f5fcb98c1c61401b9a821ffa5bf31dd2ce5",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/32.png": {
+      "bytes": 17166,
+      "sha256": "98023931e5013aaebf662a0af18e3d617284f5880f0f636ed37decac9d30dac7",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/33.png": {
+      "bytes": 17155,
+      "sha256": "8d894689f7dc0a854dcf994247450586a5706fe0a233558c559e712e5ac216b0",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/34.png": {
+      "bytes": 17203,
+      "sha256": "b23ab2b7ea061516c6f97c64ebea50d8ef6003de09a811e7043dd1aaf9bb1e60",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/35.png": {
+      "bytes": 17236,
+      "sha256": "d767b7743e61221dc1c590ef6d334e180e64f934aaa68d841683aa689161a2ee",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/36.png": {
+      "bytes": 17271,
+      "sha256": "d2d66c4d060e6c1515e5a288884a305690e41e901b88cf18f9d5aac7ccfa6167",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/37.png": {
+      "bytes": 17078,
+      "sha256": "0534f3157e2b3db4c99569556117694e1891d93c4900d597adf67b37b7a1a016",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/38.png": {
+      "bytes": 16982,
+      "sha256": "496c708d73ec299a237b28b72c5a57f7a04d0e866a5efde3607073f8b8f08687",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/39.png": {
+      "bytes": 17552,
+      "sha256": "c3a25d3cff0dc0bb6e1fb80bd3c845a0fe8b8663be78313ba58c7ace65c57222",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/40.png": {
+      "bytes": 17674,
+      "sha256": "a8075a8ef2c127fb1f7afc657e5f8e48d6d06ba0a458b1ffc174b7c64ccc93a2",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/41.png": {
+      "bytes": 18010,
+      "sha256": "6b2547c246b7fe0188a6af439de31bf6327182cf3c0993d6298c1591d0ec21fd",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/42.png": {
+      "bytes": 18304,
+      "sha256": "a829e1384cdd5c14313e672c21f27976751d4cca91e7c3261c5e8796f4f63b30",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/43.png": {
+      "bytes": 18288,
+      "sha256": "aad828c23c0aeca1c29b7fc28c2b689567b08011ef024ab24793e3a91c550fba",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/44.png": {
+      "bytes": 18521,
+      "sha256": "8f34ed89fe81fd70e077801eb01bc7ea357c5e5c00a16f3e416f496dfdb91197",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/45.png": {
+      "bytes": 18410,
+      "sha256": "3598dfd560768c5a559fa3124c4376b313ccf4676708cdab681a17997ea32dbf",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/46.png": {
+      "bytes": 18080,
+      "sha256": "077e3ac8b90d09c3f49a3c646a84f9caff7ea508b5e69fb33a18a431355ee3f0",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/47.png": {
+      "bytes": 17552,
+      "sha256": "3db1a237aa918c4557199e95b76d2b7b51597e415b786cbc1f643b123c65cfc2",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/48.png": {
+      "bytes": 17787,
+      "sha256": "761d1c8fc2150d32f70285a10856805d8d53e5042542145507b9eabfbdb85d41",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/49.png": {
+      "bytes": 17757,
+      "sha256": "4920989e87656fe331ee9f4027a0c01e91cde4ced0e3e265755cf58d7a92420f",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/50.png": {
+      "bytes": 17887,
+      "sha256": "53fd7edf4a31d08586d75180c24ac5bcec158981a0d50fa16d9b445786086e5c",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/51.png": {
+      "bytes": 17744,
+      "sha256": "52c79a29e36386ef78f047b0af1b1d05add08572ab5724baf77a38acc06496f0",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/52.png": {
+      "bytes": 17484,
+      "sha256": "4f2dc35b860b04f5ef3ea367b503361bee79df1222e8e82f2a607e508e615e6d",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/tracks/hands/53.png": {
+      "bytes": 18930,
+      "sha256": "d745131707f3158fc3ad6b44f0d7770dd7f052a8cae5bf08fa813fe25ae82f8d",
+      "width": 836,
+      "height": 941
+    },
+    "制作/工程/validate_arm.py": {
+      "bytes": 982,
+      "sha256": "47360faa11807ea51acf87b183de035bdb031c1f4595e85a7c705da30af941f7"
+    },
+    "制作/工程/verifyedit.py": {
+      "bytes": 1343,
+      "sha256": "45f147165565766fcc0c68a438a8180991bd9c026588b0b6dae130c54ee436db"
+    },
+    "制作/工程/voiceover.py": {
+      "bytes": 2174,
+      "sha256": "278213a2474e694cc2d89fe8db30941878ca14e587b7cca9f89fb9f5301a36de"
+    },
+    "制作/工程/voicesplit.py": {
+      "bytes": 398,
+      "sha256": "9bfb62af4df0c3e153968dd69ad7e1efb95cee2b5d80d4fcd6844a53ec8a5e29"
+    },
+    "制作/工程/volume.py": {
+      "bytes": 950,
+      "sha256": "5cc7c4ce646ca2631e1efae3ef90b043c9a1ef6e5109148fe869262cc94c9a66"
+    },
+    "制作/工程/wanengine.py": {
+      "bytes": 3961,
+      "sha256": "b2aca9ff8e90d4ce1c83bf6c6e6db182b654c49467ab9557bf6491ffa5b64458"
+    },
+    "制作/工程/工程说明.md": {
+      "bytes": 6294,
+      "sha256": "4c1030672ad0fb093cdec7939257e3412cf44cfd8c334ae0a7dbc8b6a6b495b7"
+    },
+    "制作/平板界面/1-贝壳花.png": {
+      "bytes": 177140,
+      "sha256": "8aa6724835e96a2a1aace9e4d0d3865b797e0e1748cfd891d00fcf9320b73994",
+      "width": 1280,
+      "height": 748
+    },
+    "制作/平板界面/2-弧形排列.png": {
+      "bytes": 223102,
+      "sha256": "811f768d98d6bf0250048a9848a7d6ebbb3125a8f3a5347373306bad0fc304a0",
+      "width": 1280,
+      "height": 748
+    },
+    "制作/平板界面/3-第五枚.png": {
+      "bytes": 235456,
+      "sha256": "a47f83487d4a9a83df93b316278adfce1437ee4b65e6f4c50fc38449b4bbda5e",
+      "width": 1280,
+      "height": 748
+    },
+    "制作/平板界面/4-确认构图.png": {
+      "bytes": 225438,
+      "sha256": "094bbd9fa69abbf0778c3726209055078799814d98bc3594e8596aceb9508949",
+      "width": 1280,
+      "height": 748
+    },
+    "制作/提示词/actors.txt": {
+      "bytes": 2906,
+      "sha256": "441a78815b52b8cc22d8eacfe01282ec99f28c4f81e389e70a356ecd0f1a6a49"
+    },
+    "制作/提示词/album.txt": {
+      "bytes": 1437,
+      "sha256": "0dea2bb99cce88009c9b5e3ea1534d611051ea857c65479c5e760d4b393ded1c"
+    },
+    "制作/提示词/earlier.txt": {
+      "bytes": 1065,
+      "sha256": "ee362070ff6b63326a0a5472ff407298aade130e9996459d2b3cd73ffc519a93"
+    },
+    "制作/提示词/frame04.txt": {
+      "bytes": 1335,
+      "sha256": "c1ba244a8c4db5543f3773df52345791144bf8c4fca3e3799e780830d4c00fdb"
+    },
+    "制作/提示词/hands.txt": {
+      "bytes": 1939,
+      "sha256": "fddd52fe8506132eb4b0132ae47618189d04f588d5dec3d5f35b01bd36b62794"
+    },
+    "制作/提示词/hero.txt": {
+      "bytes": 2144,
+      "sha256": "0b198faaa696043a89a105d5e4ebbbc96099aaf41992f01aee3712b2871307e5"
+    },
+    "制作/提示词/macro.txt": {
+      "bytes": 2030,
+      "sha256": "64642b3393fe535c27463ca5224865dddf0284366fe8d22a3256bf007e1886a6"
+    },
+    "制作/提示词/macroA.txt": {
+      "bytes": 802,
+      "sha256": "0fb769ef6916e74faeacd6af6841083517dd51dc28c0f71ae1a2e3a1fd7f76a6"
+    },
+    "制作/提示词/macroB.txt": {
+      "bytes": 901,
+      "sha256": "4c25626d625c65aaec1809dca7e2d424f06bfd96634fa2787624cf2d1a3ef439"
+    },
+    "制作/提示词/open.txt": {
+      "bytes": 1255,
+      "sha256": "4d335645aee92517a1e9e0d3c42c78ce2b00afb4a1976b07f8e739375f6d952b"
+    },
+    "制作/提示词/pick.txt": {
+      "bytes": 2222,
+      "sha256": "44ea0674e06013889853d36f55a8e7a84dbe7d545e268f15dcf350bf80314a50"
+    },
+    "制作/提示词/picked.txt": {
+      "bytes": 985,
+      "sha256": "d25ec6f91655b11ea3063a4789fe23ad99e905f63d4ace77261fa1685b77f934"
+    },
+    "制作/提示词/practical.txt": {
+      "bytes": 1193,
+      "sha256": "a973b395a2c340b0b6d54735be32f1b9be30d64b786176ba6b628dbdb3055cd6"
+    },
+    "制作/提示词/prep.txt": {
+      "bytes": 972,
+      "sha256": "ea3076dcc7ba23601dad4cc1469422407098daa0c3a49be11bf0526dfcfa49d9"
+    },
+    "制作/提示词/smile.txt": {
+      "bytes": 1292,
+      "sha256": "e79bb72335542dcf7f97bff359c73e1a129df100d275bc256a5e0f065ad1fad0"
+    },
+    "制作/提示词/tabfull.txt": {
+      "bytes": 1075,
+      "sha256": "24090e4e96a6639ade79ead585667df0949a7e1163da8c63b304b2ee4fd9eba3"
+    },
+    "制作/提示词/workshop.txt": {
+      "bytes": 769,
+      "sha256": "73af3783787856ac8038f0370f6320af0b5f8f17f8620f7cdbabe27d618027f5"
+    },
+    "制作/提示词/动态镜头/01album.json": {
+      "bytes": 842,
+      "sha256": "416090519ea1d3f1ad66161ecf2f0f48f7cc12f7fc7d9e766cd59a1760efd59c"
+    },
+    "制作/提示词/动态镜头/02draw.json": {
+      "bytes": 732,
+      "sha256": "00e837b9cae9c406e35dc2846e8d808041db9ee1a1166fcf8f5cd69c32e072cf"
+    },
+    "制作/提示词/动态镜头/03pen.json": {
+      "bytes": 686,
+      "sha256": "47507c7cecac75ad712354983f0307b2afbd9404047dd9b8e99268f833b10377"
+    },
+    "制作/提示词/动态镜头/04touch.json": {
+      "bytes": 738,
+      "sha256": "b6b9fd51d56a6fe160fdbc70aaf87a3f5432304f9deeecc747e2c9ad294936b1"
+    },
+    "制作/提示词/动态镜头/05set.json": {
+      "bytes": 644,
+      "sha256": "eb2a3008fdcf962789f52322d0ce894bf1f99c96a89620a3f26f08aa4d19da48"
+    },
+    "制作/提示词/动态镜头/06raise.json": {
+      "bytes": 650,
+      "sha256": "95f6f6375d3c09c844e62a320052b2f9aebc2b55fc51e78821342d1ee36c9cbb"
+    },
+    "制作/提示词/动态镜头/06tap.json": {
+      "bytes": 731,
+      "sha256": "92190bcdca921f812a3f1279d938c1db9598fd30c28fd7d675b28801828765cf"
+    },
+    "制作/提示词/动态镜头/07position.json": {
+      "bytes": 813,
+      "sha256": "cc49be25b0213c5a0a24b49d42ef473c2d14fac0733db0d792fa3f6494a68069"
+    },
+    "制作/提示词/动态镜头/08paper.json": {
+      "bytes": 843,
+      "sha256": "0f79affb9a741909c4625019a189b18d6d0e77832f79a1ae5adfe82816f4cd4e"
+    },
+    "制作/提示词/动态镜头/08smile.json": {
+      "bytes": 943,
+      "sha256": "d9cb92d4afe820f24641d1bd5a64971212a1c9f5e200b385e6393959d3c03f77"
+    },
+    "制作/提示词/动态镜头/09glance.json": {
+      "bytes": 698,
+      "sha256": "55ae6330e2069bb9b8c290dac2f7a12ac17f9de6aaf8706ff32abf4d82793366"
+    },
+    "制作/提示词/动态镜头/10tip.json": {
+      "bytes": 786,
+      "sha256": "1470262025c6d3a4e1f7111d52cd5bc34d80b4c8863bf7b87687163d95eacd9c"
+    },
+    "制作/提示词/动态镜头/11smile.json": {
+      "bytes": 910,
+      "sha256": "c39adf24ef58379922a559aad147ebc70181b937ad644e79e28f4b6b6d0083a9"
+    },
+    "制作/提示词/动态镜头/12hover.json": {
+      "bytes": 608,
+      "sha256": "7dcffd413d47d2e58966019af1c2d6f9fa09b18e649a6f8e8e3f8741bcac4d71"
+    },
+    "制作/提示词/动态镜头/13gesture.json": {
+      "bytes": 849,
+      "sha256": "963f18395f65d8061543171a51350b22b4020db9ace25117920e94337fcd5095"
+    },
+    "制作/提示词/动态镜头/14gesture.json": {
+      "bytes": 702,
+      "sha256": "2a93b48b92fba4ed1b1f2123dcfacecb13dc6e37725b9d78f83f7686661d07cb"
+    },
+    "制作/提示词/动态镜头/15pink.json": {
+      "bytes": 867,
+      "sha256": "791be1623ad8d51330cc06571c8c8491a9fd1e2cf9bc36bb11f7b98cb5ac9e7d"
+    },
+    "制作/提示词/动态镜头/16pink.json": {
+      "bytes": 573,
+      "sha256": "5d03411813c7df050aaabb291ba5ec53db6d530c6ccf1d3959cdf750050da783"
+    },
+    "制作/提示词/动态镜头/17test.json": {
+      "bytes": 717,
+      "sha256": "f117c8a79f30bc3a670c7d3237afe11554ac7d348a35c36a6fdf402563997c2e"
+    },
+    "制作/提示词/动态镜头/18pink.json": {
+      "bytes": 847,
+      "sha256": "e4ffafefe1002a5a0c776c29e13b4e64e59988a438b2bdfc093df20f5f6773b8"
+    },
+    "制作/提示词/动态镜头/19still.json": {
+      "bytes": 771,
+      "sha256": "9fb63c57af70f5cb6a968f2e7490b2b4eafd6ad82b6dcc15eca2b871891d4971"
+    },
+    "制作/提示词/动态镜头/20pink.json": {
+      "bytes": 772,
+      "sha256": "6f03e57ac4dc9bcc4a73a09e01b7bab06733e129e8df5b451ace42abd050231c"
+    },
+    "制作/机械臂动作/B601-RS-五枚贝壳.blend": {
+      "bytes": 30757844,
+      "sha256": "c1467c94708185ac34ba23c718d6299efaa5ddb6ca0c262416ff98c69125df1b"
+    },
+    "制作/机械臂动作/B601-RS-几何检查.json": {
+      "bytes": 702,
+      "sha256": "d1e6225d00b5991c1766888bf32321c08c59540d593de57866775fd9ef470641"
+    },
+    "制作/机械臂动作/B601-RS-动画关节角.csv": {
+      "bytes": 34536,
+      "sha256": "2e057aad8561958cf03be9e75f37c4b01cb448bd2c7c7b3ec6e37a6fe7f91b2f"
+    },
+    "制作/机械臂动作/阅读说明.md": {
+      "bytes": 2026,
+      "sha256": "6ac1dfb40c096b44a995e00f7f1d3af25649fe5526f0f6bdca4ffde6d184b281"
+    },
+    "制作/检查文件.py": {
+      "bytes": 2240,
+      "sha256": "7ab78ea4e8b9126080d3e7884131d6eddeec0af0ad966828c80e7180e7828430"
+    },
+    "制作/现场版成片选帧.jpg": {
+      "bytes": 1366750,
+      "sha256": "2ecec4f85c9784c08e876b20ee35fd8957c3dfc9e34f87cf1ebe5bbe41318d4b",
+      "width": 1758,
+      "height": 2244
+    },
+    "制作/现场重剪.py": {
+      "bytes": 2483,
+      "sha256": "a25c4d300d499dca6927608d97bad365f510a8cad9d1a24a67434e660e69f00e"
+    },
+    "制作/贝壳铅笔稿-透明.png": {
+      "bytes": 679226,
+      "sha256": "ad3f8fef313acc5f315882cc74908963a73ab20c1934b0eaa6ebc69ad4bfef1b",
+      "width": 2320,
+      "height": 1120
+    },
+    "制作/镜头底图/01-住宅.jpg": {
+      "bytes": 448410,
+      "sha256": "d1b984dfd36d0052b73d638f15d2b92a866a4647fa728da7ba2905c3bd68900c",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/01-工坊.jpg": {
+      "bytes": 479198,
+      "sha256": "6ff42b730f1d37075290197d5ce2432837899f3bd01a962fbee59779cd3413d5",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/02-住宅.jpg": {
+      "bytes": 425598,
+      "sha256": "64faef3ffee042d9801ee7ca9c595daed5d6cba042b652f2a67d48289bb77667",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/02-工坊.jpg": {
+      "bytes": 476575,
+      "sha256": "b0f6b5870c8b2cb0ebe0b1c56fdf08301587791f097da6ab4ac2f32f297eb07c",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/03-住宅.jpg": {
+      "bytes": 437203,
+      "sha256": "c5ca710e1e29958bdf84b7cd1145fce4b9ca78987b96a9e4a371e7d7b28e74ba",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/03-工坊.jpg": {
+      "bytes": 514701,
+      "sha256": "2e1653048c3bb994f0a5f43333510db9518a9a249ddca2727e07c50173c0598a",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/04-住宅.jpg": {
+      "bytes": 327647,
+      "sha256": "1c1b1c231fed7fab79a9145f06b00c6e7c48ad8db6e778eade4326c6d38491c5",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/04-工坊.jpg": {
+      "bytes": 397504,
+      "sha256": "bad1a01bd722eb501c342cf1d0e3eaf65981b0f42fbc2beae9e9dbcd62672e11",
+      "width": 836,
+      "height": 941
+    },
+    "制作/镜头底图/05-住宅全景.jpg": {
+      "bytes": 980485,
+      "sha256": "bf714b7b1fd5bfb13b1e7553ca26ec90e5c0b4eaf0ff6eb03c6791f5705f8781",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/06-工坊远景.jpg": {
+      "bytes": 833296,
+      "sha256": "d0077e568a6a3dfdd92d1fc6d9d8cd020495b556277c508694f1235ac5007f4d",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/07-手部特写.jpg": {
+      "bytes": 444038,
+      "sha256": "1add2e57ee41bb2fc8e5c88219b95cb3b9c71d8d997b656d9f27a5cff4512d21",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/08-触控.jpg": {
+      "bytes": 786733,
+      "sha256": "7154b0a06969acdd1aec80114e68fb436f33a86ab1b39e26a0768932eef310f9",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/09-第二枚起始.jpg": {
+      "bytes": 652345,
+      "sha256": "90c55fab00ccdf1c27408dcb621208e44aca7e06a26a842e97d6409406499915",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/10-第四枚收尾.jpg": {
+      "bytes": 673764,
+      "sha256": "3e5b13d116b2907509dc932b4e22bb01b92149c30b01afb445d7f1cfa53bd016",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/11-片尾.jpg": {
+      "bytes": 597697,
+      "sha256": "648d1786ea740db4492aa759836b19c036d29a6c3ccd95ecea9fcfe8269d8fd3",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/12-平板.jpg": {
+      "bytes": 479539,
+      "sha256": "06c30a21bd0601defa047b522669596394ddeb8575b0ce1164f154ad95fe02b2",
+      "width": 1182,
+      "height": 1330
+    },
+    "制作/镜头底图/13-原纸.jpg": {
+      "bytes": 1008194,
+      "sha256": "2e75d2047a94a2a54dfbef86eb95e1309a16c6e6976743feadb439aad9717a2c",
+      "width": 1672,
+      "height": 941
+    },
+    "制作/镜头底图/14-旧册俯拍.jpg": {
+      "bytes": 865526,
+      "sha256": "262722b76b627fd399a726d3c4b45054ce2ac1167fb0f157b1d541df709dcafc",
+      "width": 1182,
+      "height": 1330
+    },
+    "制作/镜头底图/15-老人拿起裱花袋.jpg": {
+      "bytes": 663887,
+      "sha256": "d86a9bfe94ed5195b7710b6daa962d2b152b89ca9d0560650e79f616854acd6a",
+      "width": 1182,
+      "height": 1330
+    },
+    "制作/镜头底图/16-手稿入镜.jpg": {
+      "bytes": 497449,
+      "sha256": "d267dad5ed50df50f0e3156506936a093ff15f0f8a98f503855c6deacc77824d",
+      "width": 1672,
+      "height": 941
+    }
+  }
+}

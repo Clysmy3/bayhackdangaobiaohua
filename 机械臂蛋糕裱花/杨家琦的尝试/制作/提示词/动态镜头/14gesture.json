@@ -1,0 +1,12 @@
+{
+  "name": "14gesture",
+  "start": "macroAL",
+  "end": "macroL",
+  "prompt": "She draws her piping bag gently upward about 1 centimeter before lowering it on the right. Gentle touch, hands steady. Her right wrist rises first. In one completely continuous motion the steel nozzle pulls a little toward the right across the surface of a smooth white cake. The tip stays in full view, hovering in the air just above the surface of the cake. The white top of the cake is empty from start to finish. The pastry chef blinks and breathes quietly. Locked-off camera, fixed angle, stationary table. Only her hands move.",
+  "seed": 107243,
+  "length": 61,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

@@ -1,0 +1,12 @@
+{
+  "name": "19still",
+  "start": "macroAL",
+  "end": "macroL",
+  "prompt": "The hands move the pastry tip very slowly laterally to the right, one tiny inch at a time. At all times the outlet is only five millimeters above the immaculate white frosting. Horizontal motion only. The steel tip skims the very surface of the cake. Her steady, concentrated gaze at the outlet and the grip of her hands are perfectly fixed throughout, her ears and face are unmoving. Her hands press the cloth piping bag a little to slide it along without any marks. The cake never moves. Static camera. Extremely subtle and deliberate movement. The whole take is a single sustained horizontal motion.",
+  "seed": 9896421,
+  "length": 61,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

@@ -1,0 +1,12 @@
+{
+  "name": "17test",
+  "start": "macroAL",
+  "end": "macroL",
+  "prompt": "A still and observant elderly European pastry chef carefully skims her nozzle laterally to the right in a straight continuous motion from left to right very close to the smooth ivory surface, almost touching her cake. Her hands hold the short bag firmly. The tip never moves more than a millimetre above the surface. She blinks then concentrates with closed lips. A simple steady motion. Her hands stay on the bag. All of the cake, which always stays blank and unmarked, and the table stay completely still throughout the shot. Static camera, no pan.",
+  "seed": 917543,
+  "length": 49,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

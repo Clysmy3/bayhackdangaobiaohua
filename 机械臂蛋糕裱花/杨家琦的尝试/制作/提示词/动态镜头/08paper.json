@@ -1,0 +1,12 @@
+{
+  "name": "08paper",
+  "start": "earlier",
+  "end": "smile",
+  "prompt": "With a gentle continuous motion she brings the old sheet of blank yellow handmade paper in from frame right and places it flat next to the cake. Her finger remains on the right corner as she draws the paper closer to the plate and stops. She keeps her head slightly inclined, looking at her paper to begin with, then only her eyes move to the top of the cake. A last subtle hint of a closed lip smile as her face relaxes. The hair, warm feminine face and the room do not change. The white cake remains exactly fixed throughout. Hands move above and never across the sheet of paper. The camera and the background are locked. A very restrained cinematic final shot. No talking.",
+  "seed": 174608,
+  "length": 97,
+  "w": 1280,
+  "h": 720,
+  "shift": 5.0,
+  "steps": 4
+}

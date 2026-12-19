@@ -1,0 +1,12 @@
+{
+  "name": "13gesture",
+  "start": "macroAL",
+  "end": "macroL",
+  "prompt": "Close steady shot of a mature pastry chef using her two hands to guide the linen bag. Her eyes stay on the movement. In one smooth controlled gesture she lifts both wrists very slightly, raising the tip an inch off the cake, then slides the bag to the right by four centimeters and lowers it to touch the surface gently. The tip of her silver nozzle moves up a little, to the right and down. She is testing height before piping. The cake stays absolutely bare and still. No icing comes out, nothing appears on the cake, no markings. Photorealistic live action. Film everyone in silence, slight natural breath and a slow blink. Static camera, absolutely no zoom or camera movement.",
+  "seed": 49183,
+  "length": 61,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

@@ -1,0 +1,12 @@
+{
+  "name": "04touch",
+  "start": "finger",
+  "end": null,
+  "prompt": "A woman bends her index finger slightly and taps down with the pad of her outstretched index finger in the air, tapping twice in this one continuous shot. Her well-groomed fingertip remains directed diagonally up and towards the left side of frame throughout. Real deformation of the fingertip with light contact. The ivory sweater wrist remains cropped by the right and bottom edges. Macro shot. Fixed overhead camera, the isolated hand on the pure white seamless background. Real skin and finger movement, no camera motion, same lens, stay inside the shot. Natural and slow.",
+  "seed": 28591,
+  "length": 61,
+  "w": 768,
+  "h": 864,
+  "shift": 5.0,
+  "steps": 4
+}

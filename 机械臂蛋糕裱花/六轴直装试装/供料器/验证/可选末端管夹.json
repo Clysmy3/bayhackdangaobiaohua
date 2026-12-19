@@ -1,0 +1,34 @@
+{
+  "wrist": "J6-V3.1",
+  "rotation_deg": 90,
+  "Q_on_open_side": true,
+  "R_near_bracket": true,
+  "dry_R_path_mm": [
+    [
+      -1.5,
+      33,
+      26
+    ],
+    [
+      -1.5,
+      0,
+      26
+    ],
+    [
+      -1.5,
+      0,
+      7.8
+    ]
+  ],
+  "parked_R_vs_fitted_hose_mm3": 0.0,
+  "samples": {
+    "place_R_first": 207,
+    "insert_Q_after_hose": 125,
+    "close_R": 40
+  },
+  "soft_contact_mm3": {
+    "Q": 11.449,
+    "R": 10.584
+  },
+  "boundary": "Rigid J6, Q, R only. Hose shown as fitted. No insertion force, flexibility, retention or pressure assessment."
+}

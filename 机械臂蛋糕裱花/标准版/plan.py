@@ -138,7 +138,13 @@ def make_plan(model, recipe, speed=1., max_velocity=75., max_acceleration=420.):
     if not np.all(np.isfinite([speed,max_velocity,max_acceleration])) or not (
             .1<=speed<=2. and 5<=max_velocity<=150 and 25<=max_acceleration<=900):
         raise PlanningError('Invalid time or joint derivative limits.')
-    if not np.isfinite(recipe.center).all() or not (.027<=recipe.center[2]<=.180):
+    # A sheet flush with the table has no tray or cake. Never accept a
+    # zero-height target in the original raised cake scene.
+    on_table = (recipe.center[2] == 0 and
+                mj.mj_name2id(model, mj.mjtObj.mjOBJ_GEOM, 'table') >= 0 and
+                all(mj.mj_name2id(model, mj.mjtObj.mjOBJ_GEOM, name) < 0
+                    for name in ('cake', 'tray')))
+    if not np.isfinite(recipe.center).all() or not (on_table or .027<=recipe.center[2]<=.180):
         raise PlanningError('Invalid cake pose.')
     data=mj.MjData(model)
     q = np.array([0.,1.45,.54,.8,0.,0.])

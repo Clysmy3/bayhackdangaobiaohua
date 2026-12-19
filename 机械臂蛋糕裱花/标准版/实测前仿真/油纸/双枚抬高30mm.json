@@ -1,0 +1,89 @@
+{
+  "scope": "仅离线仿真，动作时长从首姿悬停到末姿悬停，未验证真机、管路或腕屏",
+  "motor_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "feed_enabled": false,
+  "surface_z_mm": 0,
+  "center_xy_mm": [
+    420.0,
+    0.0
+  ],
+  "arc_rotation_deg": -60,
+  "shoulder_to_tip_mm": 43.0,
+  "outer_mm": 10.0,
+  "lift_mm": 30.0,
+  "count": 2,
+  "payload_g": 160.0,
+  "assumed_g": 160.0,
+  "duration_s": 14.895,
+  "steps": 14895,
+  "feedback_checks": 2980,
+  "planned_vmax_deg_s": 20.0,
+  "joint_margin_deg": 41.71747151212699,
+  "min_gap_mm": 32.82562698415212,
+  "peak_tip_error_mm": 0.009045694029933786,
+  "peak_joint_error_deg": 0.0021636144237039867,
+  "peak_model_speed_deg_s": 20.131309684646148,
+  "peak_effort_fraction": 0.19972067606628208,
+  "xy_mm_note": "a 为花头起点，b 为细尾终点，基座坐标系",
+  "tip_xy_mm": [
+    {
+      "index": 1,
+      "a": [
+        385.387,
+        -42.743
+      ],
+      "b": [
+        408.059,
+        -53.688
+      ]
+    },
+    {
+      "index": 2,
+      "a": [
+        405.672,
+        -53.101
+      ],
+      "b": [
+        430.834,
+        -53.922
+      ]
+    }
+  ],
+  "reference_timing_s": [],
+  "transfer_study": {
+    "model_start_deg": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scope": "只检查独立进退场的运动学和采样几何",
+    "approach": {
+      "duration_s": 9.66,
+      "samples": 1933,
+      "min_gap_mm": 74.90403523200531
+    },
+    "return": {
+      "duration_s": 10.885,
+      "samples": 2178,
+      "min_gap_mm": 72.82680480226338
+    }
+  },
+  "geometry": {
+    "samples": 7091,
+    "pairs_per_sample": 36,
+    "collisions": 0,
+    "bracket": "J6-V3.1-P1.90-L11.20",
+    "tip": "齿尖实测外接圆至台肩半径 13.5 mm 的近似圆台",
+    "excluded": "相邻关节、设计配合面、管路、腕屏、工位杂物及已形成的奶油"
+  }
+}

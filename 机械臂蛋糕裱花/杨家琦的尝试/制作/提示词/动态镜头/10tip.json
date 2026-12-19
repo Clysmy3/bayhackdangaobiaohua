@@ -1,0 +1,12 @@
+{
+  "name": "10tip",
+  "start": "macroA",
+  "end": null,
+  "prompt": "In an intimate split screen film shot, both women look down attentively at their cakes. Woman on left shifts the pastry bag toward the right across its surface and brings the tip right down to the frosting, subtle wrist adjustment. She takes a very slight breath and her upper hand tightens briefly. The woman on the right watches and blinks slowly. Both cakes remain completely smooth white with no decoration. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 8867,
+  "length": 45,
+  "w": 1216,
+  "h": 688,
+  "shift": 5.0,
+  "steps": 4
+}

@@ -1,0 +1,12 @@
+{
+  "name": "12hover",
+  "start": "pickL",
+  "end": null,
+  "prompt": "The pastry chef raises the nozzle by about three centimeters over her blank cream cake, then carefully lowers it to touch its upper edge. Her hands are holding the piping bag gently. Not yet squeezing. The cake stays white and bare. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 11294,
+  "length": 65,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

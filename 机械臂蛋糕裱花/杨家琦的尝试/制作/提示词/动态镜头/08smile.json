@@ -1,0 +1,12 @@
+{
+  "name": "08smile",
+  "start": "hero",
+  "end": "smile",
+  "prompt": "The woman gently draws the antique pale paper along the surface of her wooden table until it rests just beside the plate. Her index finger follows the right edge toward the small bent paper corner and presses down on it tenderly. Slowly her gaze shifts from the paper to the surface of the cake. At the end her mouth curves into a very slight, tender, almost imperceptible closed-mouth smile. She does not look up. The fixed white cake remains totally plain for compositing. Keep the entire cake and the sheet and the same hands in frame, no letterforms, no words. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 70371,
+  "length": 93,
+  "w": 1216,
+  "h": 688,
+  "shift": 5.0,
+  "steps": 4
+}

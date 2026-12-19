@@ -1,0 +1,561 @@
+{
+  "watertight_stl": 24,
+  "trays": {
+    "00": {
+      "C": 1,
+      "T2": 1,
+      "T1": 1
+    },
+    "01": {
+      "S": 1
+    },
+    "02": {
+      "B": 1,
+      "F": 1,
+      "J": 1
+    },
+    "03": {
+      "A": 1,
+      "D": 1,
+      "P": 1,
+      "L": 1,
+      "K": 1,
+      "N": 1,
+      "H": 1,
+      "G": 1,
+      "U": 1
+    },
+    "04": {
+      "E": 1,
+      "P": 1,
+      "K": 1,
+      "Y1": 2,
+      "Y2": 2
+    },
+    "05": {
+      "G5": 1,
+      "U5": 1
+    },
+    "06": {
+      "Q": 2,
+      "R": 2
+    },
+    "07": {
+      "C": 1,
+      "C2": 1
+    },
+    "08": {
+      "B": 1,
+      "F": 1,
+      "S": 1,
+      "J": 1,
+      "H": 1,
+      "A": 1,
+      "D": 1,
+      "L": 1,
+      "P": 1,
+      "K": 1,
+      "N": 1,
+      "G": 1,
+      "U": 1
+    }
+  },
+  "manual_hard_parts": 13,
+  "electric_hard_parts_including_two_shims": 18,
+  "configurations": 6,
+  "unique_rigid_pairs": 405,
+  "soft_contact_mm3": {
+    "B-Tube": 0.0,
+    "Q-Tube": 16.171,
+    "R-Tube": 14.746
+  },
+  "rotating_envelope_rigid_pairs": 130,
+  "assembly_path_count": 22,
+  "paths": [
+    {
+      "name": "后盖从六角柄套入",
+      "moved": "F",
+      "against": "S",
+      "from_mm": [
+        -45,
+        0,
+        0
+      ],
+      "samples": 181,
+      "pair_evaluations": 145
+    },
+    {
+      "name": "叉从上方插入",
+      "moved": "J",
+      "against": "S F",
+      "from_mm": [
+        0,
+        0,
+        46
+      ],
+      "samples": 185,
+      "pair_evaluations": 244
+    },
+    {
+      "name": "机筒套入",
+      "moved": "B",
+      "against": "F S J",
+      "from_mm": [
+        155,
+        0,
+        0
+      ],
+      "samples": 621,
+      "pair_evaluations": 611
+    },
+    {
+      "name": "前脚滑入",
+      "moved": "D",
+      "against": "B",
+      "from_mm": [
+        70,
+        0,
+        0
+      ],
+      "samples": 281,
+      "pair_evaluations": 240
+    },
+    {
+      "name": "双法兰落座",
+      "moved": "B S F J D",
+      "against": "A",
+      "from_mm": [
+        0,
+        0,
+        87
+      ],
+      "samples": 349,
+      "pair_evaluations": 639
+    },
+    {
+      "name": "后盖横销",
+      "moved": "P1",
+      "against": "B S F J A",
+      "from_mm": [
+        0,
+        -88,
+        0
+      ],
+      "samples": 353,
+      "pair_evaluations": 626
+    },
+    {
+      "name": "后盖插键",
+      "moved": "K1",
+      "against": "B S F J A P1",
+      "from_mm": [
+        0,
+        0,
+        45
+      ],
+      "samples": 181,
+      "pair_evaluations": 219
+    },
+    {
+      "name": "手轮",
+      "moved": "H",
+      "against": "A B D F J S P1 K1",
+      "from_mm": [
+        -40,
+        0,
+        0
+      ],
+      "samples": 161,
+      "pair_evaluations": 63
+    },
+    {
+      "name": "大小斗沿轨道",
+      "moved": "G G5",
+      "against": "A B D F J S P1 K1 H",
+      "from_mm": [
+        187,
+        0,
+        0
+      ],
+      "samples": 749,
+      "pair_evaluations": 1672
+    },
+    {
+      "name": "料斗闩",
+      "moved": "L",
+      "against": "A B D F J S P1 K1 G G5",
+      "from_mm": [
+        0,
+        -58,
+        0
+      ],
+      "samples": 233,
+      "pair_evaluations": 686
+    },
+    {
+      "name": "料斗小键从侧面送入",
+      "moved": "Nhigh",
+      "against": "A B D F J S P1 K1 G G5 L",
+      "from_mm": [
+        0,
+        42,
+        0
+      ],
+      "samples": 169,
+      "pair_evaluations": 89
+    },
+    {
+      "name": "料斗小键落入",
+      "moved": "N",
+      "against": "A B D F J S P1 K1 G G5 L",
+      "from_mm": [
+        0,
+        0,
+        10
+      ],
+      "samples": 41,
+      "pair_evaluations": 116
+    },
+    {
+      "name": "小盖",
+      "moved": "U",
+      "against": "A B D F J S P1 K1 G L N",
+      "from_mm": [
+        0,
+        0,
+        24
+      ],
+      "samples": 97,
+      "pair_evaluations": 18
+    },
+    {
+      "name": "大盖",
+      "moved": "U5",
+      "against": "A B D F J S P1 K1 G5 L N",
+      "from_mm": [
+        0,
+        0,
+        24
+      ],
+      "samples": 97,
+      "pair_evaluations": 18
+    },
+    {
+      "name": "裸机沿轴对接背板",
+      "moved": "M2 M3 M4 M5",
+      "against": "E",
+      "from_mm": [
+        60,
+        0,
+        0
+      ],
+      "samples": 241,
+      "pair_evaluations": 926
+    },
+    {
+      "name": "两条垫片从背后放平",
+      "moved": "Y11 Y12",
+      "against": "E M2 M5",
+      "from_mm": [
+        -30,
+        0,
+        0
+      ],
+      "samples": 121,
+      "pair_evaluations": 68
+    },
+    {
+      "name": "四颗螺丝从后穿板",
+      "moved": "Bolts",
+      "against": "E Y11 Y12 M5",
+      "from_mm": [
+        -24,
+        0,
+        0
+      ],
+      "samples": 97,
+      "pair_evaluations": 172
+    },
+    {
+      "name": "联轴套接原齿轮",
+      "moved": "C C2",
+      "against": "M2 M3 M4 M5 Bolts E",
+      "from_mm": [
+        36,
+        0,
+        0
+      ],
+      "samples": 145,
+      "pair_evaluations": 366
+    },
+    {
+      "name": "背板电机总成推进",
+      "moved": "E Y11 Y12 C C2 M2 M3 M4 M5 Bolts",
+      "against": "A B D F J S P1 K1 G G5 U U5 L N",
+      "from_mm": [
+        -72,
+        0,
+        0
+      ],
+      "samples": 289,
+      "pair_evaluations": 692
+    },
+    {
+      "name": "底座横销",
+      "moved": "P2",
+      "against": "A B D F J S P1 K1 G G5 U U5 L N E Y11 Y12 C M2 M3 M4 M5 Bolts",
+      "from_mm": [
+        0,
+        -85,
+        0
+      ],
+      "samples": 341,
+      "pair_evaluations": 615
+    },
+    {
+      "name": "底座插键侧移",
+      "moved": "K2high",
+      "against": "A B D F J S P1 K1 G G5 U U5 L N E Y11 Y12 C M2 M3 M4 M5 Bolts P2",
+      "from_mm": [
+        0,
+        38,
+        0
+      ],
+      "samples": 153,
+      "pair_evaluations": 67
+    },
+    {
+      "name": "底座插键落入",
+      "moved": "K2",
+      "against": "A B D F J S P1 K1 G G5 U U5 L N E Y11 Y12 C M2 M3 M4 M5 Bolts P2",
+      "from_mm": [
+        0,
+        0,
+        11
+      ],
+      "samples": 45,
+      "pair_evaluations": 97
+    }
+  ],
+  "first_contact_deg": {
+    "M4 vs C": [
+      [
+        -1.791,
+        "C"
+      ],
+      [
+        1.791,
+        "C"
+      ]
+    ],
+    "M4 vs C2": [
+      [
+        -2.6241,
+        "C2"
+      ],
+      [
+        2.6276,
+        "C2"
+      ]
+    ],
+    "hexhead vs C": [
+      [
+        -4.2639,
+        "C"
+      ],
+      [
+        4.2639,
+        "C"
+      ]
+    ],
+    "hexhead vs C2": [
+      [
+        -6.1255,
+        "C2"
+      ],
+      [
+        6.1255,
+        "C2"
+      ]
+    ],
+    "hexhead vs H": [
+      [
+        -4.2639,
+        "H"
+      ],
+      [
+        4.2639,
+        "H"
+      ]
+    ]
+  },
+  "first_axial_contact_mm": {
+    "Smax": [
+      [
+        -0.4501,
+        "F"
+      ],
+      [
+        0.6002,
+        "J"
+      ]
+    ],
+    "C": [
+      [
+        -0.7504,
+        "M4"
+      ],
+      [
+        1.9504,
+        "hexhead"
+      ]
+    ],
+    "C2": [
+      [
+        -0.7504,
+        "M4"
+      ],
+      [
+        1.9504,
+        "hexhead"
+      ]
+    ]
+  },
+  "trial_stem_insertion_mm": 8.7,
+  "lead_check": {
+    "angle_deg": -90,
+    "phase_mm": 4,
+    "vertex_error_mm": 3.8e-06,
+    "view": "CCW viewed from motor, looking toward outlet"
+  },
+  "bore_space_per_pitch_ml_by_x_mm": {
+    "58": 4.548,
+    "112": 4.03,
+    "148": 3.239
+  },
+  "flight_zone_void_ml": 30.9,
+  "dry_670_and_uncovered_620_ml": [
+    75.78,
+    70.12
+  ],
+  "motor_pattern": {
+    "holes": [
+      {
+        "center_yz_mm": [
+          -13.435,
+          13.435
+        ],
+        "mesh_tap_minor_mm": 2.5,
+        "mesh_depth_mm": 4.0
+      },
+      {
+        "center_yz_mm": [
+          13.435,
+          13.435
+        ],
+        "mesh_tap_minor_mm": 2.5,
+        "mesh_depth_mm": 4.0
+      },
+      {
+        "center_yz_mm": [
+          -13.435,
+          -13.435
+        ],
+        "mesh_tap_minor_mm": 2.5,
+        "mesh_depth_mm": 4.0
+      },
+      {
+        "center_yz_mm": [
+          13.435,
+          -13.435
+        ],
+        "mesh_tap_minor_mm": 2.5,
+        "mesh_depth_mm": 4.0
+      }
+    ],
+    "PCD_mm": 38.0,
+    "adjacent_mm": 26.8701,
+    "manual_thread": "M3",
+    "plate_mm": 7.0,
+    "driver_test_diameter_mm": 9
+  },
+  "flat_head_underside_options": {
+    "10": {
+      "under_head_mm": 10,
+      "shim_each_row_mm": 0,
+      "protrusion_mm": 3,
+      "min_head_contact_mm2": 13.47
+    },
+    "11": {
+      "under_head_mm": 11,
+      "shim_each_row_mm": 1,
+      "protrusion_mm": 3,
+      "min_head_contact_mm2": 13.7
+    },
+    "12": {
+      "under_head_mm": 12,
+      "shim_each_row_mm": 2,
+      "protrusion_mm": 3,
+      "min_head_contact_mm2": 13.7
+    }
+  },
+  "lead_space": {
+    "both_sides": true,
+    "free_band_from_abs_y_mm": 29,
+    "band_x_mm": [
+      -113,
+      -10
+    ],
+    "tube_diameter_mm": 12,
+    "extension_mm": 25,
+    "at_mm": [
+      -61,
+      "+/-41",
+      0
+    ],
+    "angular_step_deg": 5,
+    "sampled": 144,
+    "min_test_height_over_table_mm": 17,
+    "scope": "Illustrative elbow swept envelope; actual plug and cable not measured. No claim that downward bend clears an arbitrary tabletop."
+  },
+  "retained_tongue_centers_y_mm": [
+    -23.3,
+    23.3
+  ],
+  "scope": "Rigid nominal geometry. Original M2, M5 modeled by envelopes. Thread engagement by dimension only. No load, deformation, pressure or physical wiring checks.",
+  "sha256": {
+    "零件/电动/C-原齿轮直套-单环.stl": "2c8dce62f803d1ea03ca35a2ab8b1a40567ab8ddf4e59c22f37538c4134eda50",
+    "零件/可选/C2-宽松直套-双环-仅C紧时换用.stl": "e54336f5cce4d3b266c4e7ab3ca7ef380392022aebc8fe07cd6feeea5b1cf8b7",
+    "零件/试配/T1-试转环-内径24.8.stl": "f95649a75affce567cdc6ac790c18d6d9a778200e3410b684a6ca5033c1950ed",
+    "零件/试配/T2-试配短螺杆与14六角柄.stl": "c37072c8715418dc73322ec899717bc0717f4a500e9fb128712fe9b63349c3d6",
+    "零件/通用/S-渐芯螺杆-直径24-导程16.stl": "1a7e66fb5eadb054f42928bbeda920ebe30236f88188b63eb086ddde74c19f7d",
+    "零件/通用/B-一体机筒-12管嘴-24.8内孔.stl": "906ca2214635b66bbe7c11d372c343246593287341bb8b0c9bbe7241f1c5b6fe",
+    "零件/通用/F-止推后盖与轴套.stl": "ca300a7abe73ed67ba1cfc2ab2bdb5281baec83671d8e1666037ab0cc7a47cec",
+    "零件/通用/J-止退叉.stl": "4436259e8647929f769270bc4ea9a60cc170393bf64ff55f3eda1adecd81bfd8",
+    "零件/手动/H-试转手轮.stl": "a9a9e2c8c7c5c4d5fe86cab6bfca4d41f04187bd95db2710c840de9ef2cfa3f8",
+    "零件/通用/L-料斗横闩.stl": "a596d19d8e7f123efce100644982875858bff24f565ff43075d850fd0a348698",
+    "零件/通用/A-双槽后座.stl": "ecead2204ed5b2c6ca4362b71dbb6432ca5d3bfe10ec10400fdc0401c7888b7b",
+    "零件/通用/D-前端滑脚.stl": "24546585c37b82bf2503dcd062837d9853d3028ffc9f5f73a439ed7af1a1d295",
+    "零件/通用/P-通用横销-手动1根电动2根.stl": "3e6a594048e338128752f613430a769ea98c469d1b8cfd5d81f370bdc2e52948",
+    "零件/通用/K-横销插键-每根配1枚.stl": "3db14d942a38254af5d46ecb4f61d292753dfc94ba53ce8ece16837dddc8390a",
+    "零件/通用/N-料斗小插键.stl": "359dbefc005876701e9b455e7e0bccca8e1f405a097b79fec92ca0286740dbd6",
+    "零件/通用/G-短料斗-滑入式.stl": "c444704e318e7d7229547e63497498576382eb3f951ff4f517328477c591565f",
+    "零件/通用/U-短斗防护盖-实心面朝下.stl": "0956f6807f3f5999434776313a964f6b41967a260c28e36413a53ca07775103b",
+    "零件/可选/G5-大料斗-滑入式.stl": "20c2299698f7cfb23d5303359c041eac718980888d98d7c0add0205264fe4f3d",
+    "零件/可选/U5-大斗防护盖-实心面朝下.stl": "2cc4bfbb8998e545dc32048ff196ede02d5cd1e3dee4c7241dcbab27657b42ec",
+    "零件/电动/E-轻量四孔直装座-板厚7.stl": "9c13cded55bfff910853f5feea699bf723ec9b0ab362db5fb151d0e838aaf26c",
+    "零件/可选/Q-16管夹榫片.stl": "c51f28fab73bc1b1019310de992b3b775c1fc0acd5a8a3a7db05bee34924ec64",
+    "零件/可选/R-16管夹槽片.stl": "8cd090a649ddb8bd22be026ea77679030280152a3ed2a1689dc541d0ca0aab1b",
+    "零件/电动/Y1-头下垫条-1mm-每组两片.stl": "eaaa754f8e9ca04e90f4024a0e932ac81d88e7b63f5967fcb9eec3c096b211c1",
+    "零件/电动/Y2-头下垫条-2mm-每组两片.stl": "2facef1eb343090b9fe0f548b32829d62980232408a8968986909966ee272c4f",
+    "打印盘/00-先试配-联轴套C与短螺杆T2和环T1.3mf": "50bbcd64824e5d059df648613e7b35bc8c9215f8546f26f5f89c29c89b25b431",
+    "打印盘/01-正式螺杆S-单件竖打.3mf": "2aa4511e8e8b2f6d1082b16f3683acbfda4097cd51f81bef1260f53b1c8a0170",
+    "打印盘/02-机筒B与后盖F止退叉J.3mf": "ce8aa33673591ae5e62b428b9673e8b8b009e92d26a7ff5724cdb299c03b3501",
+    "打印盘/03-手拧测试套件-底座小斗手轮.3mf": "dbe9599093a94139c16f0de33784c556bafa3029e795b9a5c7c34687d69f28b7",
+    "打印盘/05-大斗与盖-替换G和U.3mf": "e763560026c5fbc012108be45992dc11416213debf4dda6836371d31e6f6c2f1",
+    "打印盘/04-轻量电机座-四孔直装-不装上罩.3mf": "6e424649734e6ac9edb0abbda6a13d49d96976f76717b44b0789806cce2b226a",
+    "打印盘/07-可选-单独补印C或换C2.3mf": "0f1c5f5350e3ce06fa357fcc6d440f357a791df55fe038670eef6bf98d420861",
+    "打印盘/06-硅胶管12x16-供料端与J6端共两对.3mf": "3421942c1a9eef21759e1ecc63c3722225c68532d9123385b79c96e0fd696dd7",
+    "打印盘/08-快速手拧整盘-替代01和02和03.3mf": "633023c130e6fc39cadbb61ad786986277d76d1f3902dee3d9717cf77628646d"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "07position",
+  "start": "pickL",
+  "end": "pickedL",
+  "prompt": "With a real two-handed grip, she moves the cream-colored cloth piping bag slightly upward, hovers steadily and then lowers the silver nozzle by two centimeters to touch the back of the ivory cake. Her hands stay wrapped around the linen, silent concentration in her eyes, her fingers gently tighten in anticipation. The white frosting remains absolutely bare and smooth, no marks. A tiny flicker of the candle in the background. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 783611,
+  "length": 69,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

@@ -1,0 +1,12 @@
+{
+  "name": "01album",
+  "start": "actorsR",
+  "end": "openR",
+  "prompt": "The woman uses her fingers to lift the hard brown leather cover of this family album from flat to upright, opening the cover away from herself and laying it down on the opposite side of the spine. This single gentle movement reveals a worn sheet of blank yellowish paper on top of the album. She lets her hand come to rest on its folded right corner. The album lies flat on the table the whole time. Keep her fingertips touching the album. The cake stays still. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 38907,
+  "length": 61,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

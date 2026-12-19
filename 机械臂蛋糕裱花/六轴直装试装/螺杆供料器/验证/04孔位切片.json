@@ -1,0 +1,74 @@
+{
+  "gcode_sha256": "9f6f236311538dd263f900ef9a0cd5eed0f3ad906aad279b9dba6c711ebc0038",
+  "units": "mm",
+  "profile": "04H",
+  "scope": "Nominal toolpaths, no brim. Axis clearance based on extrusion width and height. Excludes sag, shrinkage and physical tolerance.",
+  "plate_x_range": [
+    30.4,
+    37.4
+  ],
+  "plate": [
+    {
+      "y": 60.565,
+      "z": 28.565,
+      "clear_diameter": 3.31
+    },
+    {
+      "y": 87.435,
+      "z": 28.565,
+      "clear_diameter": 3.31
+    },
+    {
+      "y": 60.565,
+      "z": 55.435,
+      "clear_diameter": 3.301
+    },
+    {
+      "y": 87.435,
+      "z": 55.435,
+      "clear_diameter": 3.301
+    }
+  ],
+  "strips": [
+    {
+      "part": "Y1",
+      "x": 63,
+      "layer_count": 5,
+      "height": 1.0,
+      "clear_diameters": [
+        3.555,
+        3.555
+      ]
+    },
+    {
+      "part": "Y1",
+      "x": 87,
+      "layer_count": 5,
+      "height": 1.0,
+      "clear_diameters": [
+        3.555,
+        3.555
+      ]
+    },
+    {
+      "part": "Y2",
+      "x": 130,
+      "layer_count": 10,
+      "height": 2.0,
+      "clear_diameters": [
+        3.557,
+        3.556
+      ]
+    },
+    {
+      "part": "Y2",
+      "x": 154,
+      "layer_count": 10,
+      "height": 2.0,
+      "clear_diameters": [
+        3.557,
+        3.556
+      ]
+    }
+  ]
+}

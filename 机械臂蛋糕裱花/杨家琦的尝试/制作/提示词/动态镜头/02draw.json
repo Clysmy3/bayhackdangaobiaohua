@@ -1,0 +1,12 @@
+{
+  "name": "02draw",
+  "start": "actorsL",
+  "end": "openL",
+  "prompt": "The old woman makes a few very small curved graphite pencil strokes on the paper, looks down, then raises the very tip of her pencil one centimeter off the same sheet of pale paper and just pauses. The other hand remains still on the page corner. A candle flickers, very subtle breath. Very small movements. Keep the surface of the sheet blank for VFX. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 10729,
+  "length": 61,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

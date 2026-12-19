@@ -1,0 +1,12 @@
+{
+  "name": "06raise",
+  "start": "prep",
+  "end": "pickL",
+  "prompt": "The old baker quietly lifts the piping bag with her two hands from beside the cake and moves it in a delicate smooth semicircle over the bare cake, ready to begin. Bring the tip slowly and gracefully above the back edge, left hand guiding and right hand very lightly squeezed, she is concentrating on just this gesture. Nothing comes out yet. The candle flickers softly behind her. Locked off camera, unchanging film light, a life-like moment of concentration. Her hands stay on the bag.",
+  "seed": 12983,
+  "length": 61,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

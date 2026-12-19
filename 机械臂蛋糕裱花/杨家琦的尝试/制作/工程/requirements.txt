@@ -1,0 +1,7 @@
+numpy==2.2.6
+opencv-python-headless==4.13.0.92
+pillow==12.3.0
+scipy==1.18.1
+av==19.1.0
+imageio-ffmpeg==0.8.2
+soundfile==0.14.0

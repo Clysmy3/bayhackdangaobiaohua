@@ -1,0 +1,12 @@
+{
+  "name": "09glance",
+  "start": "macroR",
+  "end": null,
+  "prompt": "A young woman looks down attentively, tracking a point a few centimeters along the top edge of her cake first from left, then towards the right, a small glint of emotion in her eyes as she watches food being prepared. Her head barely moves. Both of her hands are out of frame throughout. The cake stays plain and still. Single continuous shot, fixed camera, no camera movement. Subtle cinematic live action with natural eye blinks, constant exposure, the subject is silent and looks down. Photographic naturalism and subtle breathing.",
+  "seed": 628749,
+  "length": 61,
+  "w": 832,
+  "h": 944,
+  "shift": 5.0,
+  "steps": 4
+}

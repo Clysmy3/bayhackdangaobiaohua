@@ -1,0 +1,12 @@
+{
+  "G": {
+    "height_mm": 40.9,
+    "ml_to_rim": 86.4,
+    "ml_to_mark": 55.1
+  },
+  "G5": {
+    "height_mm": 87.9,
+    "ml_to_rim": 535.7,
+    "ml_to_mark": 443.3
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "仅检查六轴运动学和齿尖平面外接圆到理想顶面的距离，非整机避碰，不含硬件指令",
+  "center_top_mm": [
+    420.0,
+    0.0,
+    77.0
+  ],
+  "extension_mm": 10.0,
+  "shoulder_to_tip_mm": 43.0,
+  "tip_outer_circle_mm": 10.0,
+  "tcp_in_link6_mm": [
+    -122.7494467716252,
+    -0.0009026881199874085,
+    188.73036946504874
+  ],
+  "count": 2,
+  "vmax_deg_s": 20.0,
+  "duration_s": 15.712,
+  "ik_samples": 574,
+  "frame_subsamples": 3,
+  "peak_deg_s": 19.998740960032883,
+  "joint_margin_deg": 24.23171065646697,
+  "replanned_tip_gap_mm": 2.826804830828859,
+  "sensitivity_note": "在模型中分别人为加入固定关节偏差，仅用于比较最低间隙，非实测误差或补偿值",
+  "gap_if_j2_plus_0.5_deg_mm": -0.9263935211803416,
+  "gap_if_j3_minus_0.5_deg_mm": -0.5203808986411635,
+  "timing": [
+    {
+      "index": 1,
+      "start_s": 3.2904712041884814,
+      "ease_off_s": 4.557302617801047,
+      "end_s": 6.909989528795812
+    },
+    {
+      "index": 2,
+      "start_s": 8.80201047120419,
+      "ease_off_s": 10.068841884816754,
+      "end_s": 12.421528795811518
+    }
+  ],
+  "reuse_old_angles_gap_mm": -5.5599008489553565
+}
