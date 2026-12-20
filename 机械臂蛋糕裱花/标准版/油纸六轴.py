@@ -61,10 +61,10 @@ class PaperSetup:
     length_mm: float = 43.
     outer_mm: float = 10.
     vmax: float = 20.
-    payload_g: float = 160.
-    assumed_g: float = 160.
+    payload_g: float | None = 160.
+    assumed_g: float | None = 160.
 
-    def build(self):
+    def models(self):
         xy = np.asarray(self.center_xy_mm, dtype=float)
         if (xy.shape != (2,) or not np.isfinite(xy).all()
                 or abs(xy[0]-280) > 450 or abs(xy[1]) > 490 or np.linalg.norm(xy) <= 220):
@@ -83,6 +83,10 @@ class PaperSetup:
 
         robot = model(self.payload_g)
         nominal = robot if self.payload_g == self.assumed_g else model(self.assumed_g)
+        return center, robot, nominal
+
+    def build(self):
+        center, robot, nominal = self.models()
         recipe = PaperRecipe("shell", center, self.count, self.lift_mm)
         plan = make_plan(robot, recipe, max_velocity=self.vmax)
         return robot, nominal, plan
@@ -268,13 +272,21 @@ def main():
     parser.add_argument("--length-mm", type=float, default=43.)
     parser.add_argument("--outer-mm", type=float, default=10.)
     parser.add_argument("--vmax", type=float, default=20.)
-    parser.add_argument("--payload-g", type=float, default=160.)
-    parser.add_argument("--assumed-g", type=float, default=160.)
+    parser.add_argument("--payload-g", type=float, help="模拟附加载荷，默认 160 g")
+    parser.add_argument("--assumed-g", type=float, help="前馈模型附加载荷，默认 160 g")
+    parser.add_argument("--bare-arm", action="store_true",
+                        help="仅保留 SDK 六轴惯量，仍按实测工具变换计算嘴尖")
     parser.add_argument("--out", type=Path, help="新建一个 JSON 报告，不覆盖旧结果")
     parser.add_argument("--geometry", action="store_true", help="用本机支架 STL 和 FCL 复核采样避碰")
     parser.add_argument("--check-from-deg", nargs=6, type=float,
                         help="可选，按模型坐标输入六轴起始角，单独检查进退场路径")
     args = vars(parser.parse_args())
+    bare = args.pop("bare_arm")
+    for key in ("payload_g", "assumed_g"):
+        if bare and args[key] is not None:
+            parser.error("--bare-arm 不能同时指定附加载荷")
+        if not bare and args[key] is None:
+            args[key] = 160.
     path = args.pop("out")
     use_geometry = args.pop("geometry")
     start = args.pop("check_from_deg")

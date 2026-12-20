@@ -1,5 +1,5 @@
 """Sampled FCL geometry checks on the offline visual mock-up, in metres."""
-from 运动学 import ASSET, DOC, DEFAULT_DIR, transform, solve
+from 运动学 import MODEL_SHA, ASSET, DOC, DEFAULT_DIR, transform, solve
 import fcl, json, numpy as np
 from 手法 import EVENTS, R_MOUNT
 from 成形 import Icing, die, faces, RELAX
@@ -32,7 +32,10 @@ def surface(verts,caps=True):
     return shape(verts.reshape(-1,3),inds)
 
 def check(study=None, events=EVENTS):
-    if study is None: study=json.loads((DEFAULT_DIR/'study.json').read_text())
+    if study is None:
+        study=json.loads((DEFAULT_DIR/'study.json').read_text())
+        if study.get('model_sha256') != MODEL_SHA:
+            raise ValueError('轨迹与 SDK 模型不匹配，请重算本组动作')
     cx,cy,cz=study['center']
     center=np.array(study['center'])
     arm={};skip=set()

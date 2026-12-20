@@ -78,7 +78,7 @@ async function start(){
             mesh.setAttribute('position',new T.BufferAttribute(Float32Array.from(unpack(vertices,Int16Array),v=>v*.01),3));
             mesh.setIndex(new T.BufferAttribute(unpack(indices,Uint16Array),1));
             mesh.computeVertexNormals();
-            const m=/motor|black|base_link/.test(part)?wine:part.includes('green')?dust:/pla/.test(part)?black:/cnc_(left|right)/.test(part)?metal:ivory;
+            const m=/motor|black|base_link/.test(part)?wine:(part.includes('green')||part.includes('badge_with_counters'))?dust:/pla/.test(part)?black:/cnc_(left|right)/.test(part)?metal:ivory;
             put(g,mesh,m);
         }
     }

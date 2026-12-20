@@ -48,7 +48,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
-RS_URDF = PLUGIN_ROOT / "00-arm-rs_asm-v3" / "urdf" / "00-arm-rs_asm-v3.urdf"
+RS_URDF = PLUGIN_ROOT / "lerobot_robot_seeed_b601" / "assets" / "ReBot_Arm_RS.urdf"
 if str(PLUGIN_ROOT) not in sys.path:
     sys.path.insert(0, str(PLUGIN_ROOT))
 

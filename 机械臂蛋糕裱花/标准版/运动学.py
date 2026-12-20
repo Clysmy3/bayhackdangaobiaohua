@@ -8,7 +8,12 @@ from scipy.optimize import least_squares
 
 HERE = Path(__file__).resolve().parent
 ASSET = Path(os.environ.get('B601_ASSET', HERE.parents[1]/'B601-RS/model'))
-DOC = ET.parse(ASSET/'00_arm_rs_asm_v3.xml').getroot()
+from hashlib import sha256
+MODEL_XML = (ASSET/'00_arm_rs_asm_v3.xml').read_bytes()
+MODEL_SHA = sha256(MODEL_XML).hexdigest()
+DOC = ET.fromstring(MODEL_XML)
+if DOC.get('model') != 'D17 B601-RS SDK':
+    raise ValueError('B601_ASSET 需要使用本项目 SDK 版本模型')
 DEFAULT_DIR = Path(os.environ.get('CAKE_TEMP','/tmp/bayhack-star'))
 def transform(p=(0,0,0), rotation=None):
     m = np.eye(4)
@@ -81,7 +86,7 @@ def solve():
            'max_speed_deg_s':(dq.max(0)*FPS).tolist()}
     print(json.dumps(stats,indent=2))
     if err.max()>1.e-6 or margin.min()<=0 or dq.max()>4.5:raise ValueError('姿态求解或连续性检查未通过')
-    study=dict(frames=frames,stats=stats,center=CENTER.tolist(),steps=PHASES,spans=EVENTS,fps=FPS)
+    study=dict(model_sha256=MODEL_SHA,frames=frames,stats=stats,center=CENTER.tolist(),steps=PHASES,spans=EVENTS,fps=FPS)
     DEFAULT_DIR.mkdir(exist_ok=True,parents=True)
     (DEFAULT_DIR/'study.json').write_text(json.dumps(study,ensure_ascii=False,separators=(',',':')))
     return study

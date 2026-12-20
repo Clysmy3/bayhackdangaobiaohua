@@ -48,6 +48,7 @@ class FeedbackWatchTests(unittest.TestCase):
         filter_blob = args[2]
         filters = [struct.unpack("=II", filter_blob[offset:offset + 8]) for offset in range(0, len(filter_blob), 8)]
         expected_id, mask = filters[0]
+        self.assertTrue(all(not item_mask & watcher.ERR for _, item_mask in filters))
         for bits in (0, 0x80, 0xBF):
             actual_id = struct.unpack("=I", self.packet(status_bits=bits)[:4])[0]
             self.assertEqual(actual_id & mask, expected_id & mask)
@@ -138,6 +139,17 @@ class FeedbackWatchTests(unittest.TestCase):
         state = self.watch.snapshot()["arm"]
         self.assertEqual(state.mode_state, 2)
         self.assertEqual(state.fault_bits, 1)
+
+    def test_active_report_is_not_an_ack_and_cannot_clear_a_fault(self):
+        self.watch.ingest(self.packet(comm_type=24, status_bits=0x80), 11_000_000_000)
+        self.assertEqual(self.watch.reply_snapshot(), {})
+        self.watch.ingest(self.packet(status_bits=0x80), 11_000_100_000)
+        self.watch.ingest(self.packet(comm_type=24, status_bits=0x81), 11_000_200_000)
+        self.watch.ingest(self.packet(comm_type=24, status_bits=0x80), 11_000_300_000)
+        self.assertEqual(self.watch.reply_snapshot()["arm"].received_unix_ns, 11_000_100_000)
+        self.assertEqual(self.watch.snapshot()["arm"].received_unix_ns, 11_000_300_000)
+        self.assertEqual(self.watch.first_fault[0], "arm")
+        self.assertEqual(self.watch.first_fault[1].fault_bits, 1)
 
 
 if __name__ == "__main__":

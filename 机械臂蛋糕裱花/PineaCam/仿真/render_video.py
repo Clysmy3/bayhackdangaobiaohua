@@ -14,7 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 R = Path(__file__).resolve().parents[2]
 P = R / "PineaCam"
 S = R / "标准版"
-sys.path[:0] = [str(P), str(S)]
+sys.path[:0] = [str(P), str(S), str(P / "仿真")]
+from bracket import bracket
 from cream_face.cues import cue
 from cream_face.face import cv2, draw
 from send_face import SAMPLE
@@ -31,7 +32,7 @@ arm = xml.find('.//body[@name="link4"]')
 
 
 def box(x, y, z, w, h, d, c):
-    et.SubElement(
+    return et.SubElement(
         arm,
         "geom",
         type="box",
@@ -44,23 +45,26 @@ def box(x, y, z, w, h, d, c):
     )
 
 
-et.SubElement(
-    arm,
-    "geom",
-    type="cylinder",
-    pos=".087 -.1045 -.03075",
-    size=".025 .0015",
-    quat=".7071068 .7071068 0 0",
-    rgba=".16 .14 .18 1",
-    contype="0",
-    conaffinity="0",
-    mass="0",
-)
-for x in (0.066, 0.108):
-    box(x, -0.110, -0.03075, 0.0035, 0.004, 0.016, ".89 .47 .49 1")
-box(0.087, -0.1242, -0.03075, 0.03325, 0.0106, 0.025, ".14 .11 .17 1")
-box(0.087, -0.131, -0.03075, 0.0334, 0.00075, 0.0252, ".91 .17 .19 1")
-box(0.08914, -0.135, -0.03075, 0.0245, 0.0003, 0.0184, ".03 .03 .04 1")
+# Match viewer.js and the printable bracket. Keep recorded motion and inertias unchanged.
+for name, color, vertices, faces in bracket():
+    key = "j5_mount_" + name
+    et.SubElement(
+        xml.find("asset"), "mesh", name=key, scale=".001 .001 .001",
+        vertex=" ".join(f"{x:.5f}" for x in vertices.ravel()),
+        face=" ".join(map(str, faces.ravel())),
+    )
+    et.SubElement(
+        arm, "geom", type="mesh", name=key, mesh=key,
+        pos=".087 -.103 -.03075", quat=".7071068 .7071068 0 0",
+        rgba=" ".join(f"{x:.5f}" for x in color / 255) + " 1",
+        contype="0", conaffinity="0", mass="0",
+    )
+# In link4 coordinates, the display faces +X, with -Y up and +Z right.
+cx, cy, cz = 0.087, -0.103 - 0.008 - 0.02486, -0.03075
+box(cx, cy, cz, 0.01055, 0.02486, 0.03312, ".14 .11 .17 1")
+box(cx + 0.00658, cy, cz, 0.001, 0.02495, 0.0332, ".91 .17 .19 1")
+lcd = box(cx + 0.0108, cy, cz + 0.00214, 0.0003, 0.01836, 0.02448, ".03 .03 .04 1")
+lcd.set("name", "pineacam_lcd")
 model = mj.MjModel.from_xml_string(et.tostring(xml.getroot(), encoding="unicode"))
 data = mj.MjData(model)
 rows = list(csv.DictReader(SAMPLE.open(encoding="utf-8-sig")))
@@ -69,28 +73,23 @@ W, H = 1600, 900
 rw, rh = 948, 658
 cam = mj.MjvCamera()
 mj.mjv_defaultCamera(cam)
-cam.lookat[:] = [0.267, 0, 0.199]
-cam.distance = 0.807
-cam.azimuth = 121
-cam.elevation = -40
+cam.lookat[:] = [0.270, 0, 0.210]
+cam.distance = 0.865
+cam.azimuth = 143
+cam.elevation = -12
 
 
 def project(sc):
     c = mj.mjv_averageCamera(sc.camera[0], sc.camera[1])
     dirs = np.stack([np.cross(c.forward, c.up), -c.up, c.forward])
-    corners = np.array(
-        [
-            [0.08914 + dx, -0.13535, -0.03075 - dy]
-            for dx, dy in [
-                (-0.0244, -0.0183),
-                (0.0244, -0.0183),
-                (0.0244, 0.0183),
-                (-0.0244, 0.0183),
-            ]
-        ]
-    )
-    b = data.body("link4")
-    q = (corners @ b.xmat.reshape(3, 3).T + b.xpos - c.pos) @ dirs.T
+    # Project the actual front face in image order: TL, TR, BR, BL.
+    panel = data.geom("pineacam_lcd")
+    x, y, z = model.geom("pineacam_lcd").size
+    rot = panel.xmat.reshape(3, 3)
+    if (c.pos - panel.xpos) @ rot[:, 0] <= x:
+        return None
+    corners = np.array([[x, -y, -z], [x, -y, z], [x, y, z], [x, y, -z]])
+    q = (corners @ rot.T + panel.xpos - c.pos) @ dirs.T
     return np.float32(
         q[:, :2] / q[:, 2:] * rh / (2 * math.tan(math.pi / 8)) + [rw / 2, rh / 2]
     )
@@ -117,6 +116,9 @@ def icing_model(scene, frame):
 
 
 def font(n, b=True):
+    if os.name != "nt" and "CAM_FONT_PREFIX" not in os.environ:
+        weight = "Bold" if b else "Regular"
+        return ImageFont.truetype(f"NotoSansCJK-{weight}.ttc", n, index=2)
     return ImageFont.truetype(
         os.environ.get("CAM_FONT_PREFIX", "C:/Windows/Fonts/msyh")
         + ("bd" if b else "")
@@ -148,7 +150,7 @@ txt(
     d,
     52,
     851,
-    "腕部顶盖朝上安装    /    单枚贝壳轨迹    /    0.5 × 回放",
+    "腕部立装，屏幕朝向夹爪    /    单枚贝壳轨迹    /    0.5 × 回放",
     23,
     fine,
     False,
@@ -195,10 +197,13 @@ def make(frame, r):
     icing_model(r.scene, float(row["source_frame"]))
     img = r.render()
     to = project(r.scene)
-    mat = cv2.getPerspectiveTransform(
-        np.float32([[0, 0], [639, 0], [639, 479], [0, 479]]), to
-    )
-    cv2.warpPerspective(face, mat, (rw, rh), dst=img, borderMode=cv2.BORDER_TRANSPARENT)
+    if to is not None:
+        # Prefilter the small, oblique wrist display to keep its eyes from flickering.
+        small = cv2.resize(face, (96, 72), interpolation=cv2.INTER_AREA)
+        mat = cv2.getPerspectiveTransform(
+            np.float32([[0, 0], [95, 0], [95, 71], [0, 71]]), to
+        )
+        cv2.warpPerspective(small, mat, (rw, rh), dst=img, borderMode=cv2.BORDER_TRANSPARENT)
     im = plate.copy()
     mask = Image.new("L", (rw, rh))
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, rw - 1, rh - 1), radius=26, fill=255)

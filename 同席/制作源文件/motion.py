@@ -8,7 +8,12 @@ import xml.etree.ElementTree as ET
 from math import pi, sin, cos, atan2
 ASSET=Path(os.environ.get('TX_ASSET',Path(__file__).resolve().parents[2] / 'B601-RS/model'))
 OUT=Path(os.environ.get('TX_TEMP','/tmp/txfilm'))
-root=ET.parse(ASSET/'00_arm_rs_asm_v3.xml').getroot().find('worldbody')
+from hashlib import sha256
+model_bytes=(ASSET/'00_arm_rs_asm_v3.xml').read_bytes()
+doc=ET.fromstring(model_bytes)
+if doc.get('model') != 'D17 B601-RS SDK':
+    raise ValueError('TX_ASSET 需要使用本项目 SDK 共享模型')
+root=doc.find('worldbody')
 def mat(r=np.eye(3),p=(0,0,0)):
     m=np.eye(4);m[:3,:3]=r;m[:3,3]=p;return m
 def rz(a):return np.array([[cos(a),-sin(a),0],[sin(a),cos(a),0],[0,0,1.]])
@@ -63,4 +68,5 @@ if __name__=='__main__':
         if i in (0,21*24,23*24,27*24,30*24,46*24,48*24): print(i/24,prev,np.round(g[:3,3],3),errs[-1])
     print('max error',max(errs),'range',np.min(qs,axis=0),np.max(qs,axis=0),'max frame step',np.max(np.abs(np.diff(qs,axis=0)),axis=0))
     assert max(errs)<1e-5
+    output['model_sha256']=sha256(model_bytes).hexdigest()
     (OUT/'motion.json').write_text(json.dumps(output,separators=(',',':')))

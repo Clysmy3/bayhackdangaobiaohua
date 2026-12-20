@@ -36,7 +36,7 @@ EARTH_GRAVITY: tuple[float, float, float] = (0.0, 0.0, -9.81)
 # ── URDF 路径解析（与 gravity_purepy 一致，yaml 缺失时回退默认 URDF）─────────
 _cfg_dir = Path(__file__).resolve().parents[2] / "config"
 _project_root = _cfg_dir.parent
-_DEFAULT_URDF = "urdf/reBot-DevArm_fixend_description/urdf/reBot-DevArm_fixend.urdf"
+_DEFAULT_URDF = Path(__file__).resolve().parent / "assets" / "ReBot_Arm_RS.urdf"
 _hw_cfg_cache: dict | None = None
 _MODEL_CACHE: dict[str, "PurePyModel"] = {}
 
@@ -73,7 +73,7 @@ def _resolve_urdf(urdf_path: Optional[str] = None) -> str:
             return p if Path(p).is_absolute() else str(_project_root / p)
     except Exception:
         pass
-    return str(_project_root / _DEFAULT_URDF)
+    return str(_DEFAULT_URDF)
 
 
 # ── 旋转工具 ──────────────────────────────────────────────────────────────────

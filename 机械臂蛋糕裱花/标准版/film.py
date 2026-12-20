@@ -63,6 +63,12 @@ class Film:
         self.out.mkdir(exist_ok=True)
         self.tmp=Path(os.environ.get('CAKE_TEMP','/tmp/bayhack-piping' if rose else '/tmp/bayhack-star'))
         data=json.loads((self.tmp/'study.json').read_text(encoding='utf8'))
+        from hashlib import sha256
+        model = Path(__file__).resolve().parents[2] / 'B601-RS/model/00_arm_rs_asm_v3.xml'
+        if data.get('model_sha256') != sha256(model.read_bytes()).hexdigest():
+            raise ValueError('先用当前 SDK 模型重算轨迹')
+        self.signature = sha256((self.tmp / 'study.json').read_bytes()).hexdigest()
+        self.verified = set()
         self.frames=data['frames']
         self.events=data['spans']
         self.fps=data['fps']
@@ -75,6 +81,11 @@ class Film:
         assert self.fps==24 and self.end==(1184 if rose else 1036)
 
     def frame(self,i,subdir='final'):
+        if subdir not in self.verified:
+            stamp = self.tmp / subdir / 'study.sha256'
+            if not stamp.is_file() or stamp.read_text() != self.signature:
+                raise ValueError(f'请先重渲染当前 SDK 轨迹的 {subdir} 帧')
+            self.verified.add(subdir)
         with Image.open(self.tmp/subdir/f'{i:04d}.jpg') as src:
             return src.convert('RGB')
 

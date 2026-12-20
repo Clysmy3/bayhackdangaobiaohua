@@ -1,0 +1,61 @@
+# Seeed reBotArm_control_py d4f3591 / config/rebotarm_rs.yaml, arm group only.
+channel: can0
+arm_control_mode: mit
+groups:
+  arm:
+    joints:
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+joints:
+- name: joint1
+  motor_id: 1
+  feedback_id: 253
+  model: rs-06
+  vendor: robstride
+  MIT:
+    kp: 50.0
+    kd: 3.0
+- name: joint2
+  motor_id: 2
+  feedback_id: 253
+  model: rs-06
+  vendor: robstride
+  MIT:
+    kp: 150.0
+    kd: 10.0
+- name: joint3
+  motor_id: 3
+  feedback_id: 253
+  model: rs-06
+  vendor: robstride
+  MIT:
+    kp: 150.0
+    kd: 10.0
+- name: joint4
+  motor_id: 4
+  feedback_id: 253
+  model: rs-00
+  vendor: robstride
+  MIT:
+    kp: 50.0
+    kd: 5.0
+- name: joint5
+  motor_id: 5
+  feedback_id: 253
+  model: rs-00
+  vendor: robstride
+  MIT:
+    kp: 50.0
+    kd: 4.0
+- name: joint6
+  motor_id: 6
+  feedback_id: 253
+  model: rs-00
+  vendor: robstride
+  MIT:
+    kp: 50.0
+    kd: 4.0

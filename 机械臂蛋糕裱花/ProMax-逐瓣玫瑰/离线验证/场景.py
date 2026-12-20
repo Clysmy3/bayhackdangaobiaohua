@@ -12,6 +12,9 @@ import numpy as np
 ASSET=Path(os.environ.get('B601_ASSET', HERE.parents[2]/'B601-RS/model'))
 TMP=Path(os.environ.get('CAKE_TEMP','/tmp/bayhack-piping'))
 study=json.loads((TMP/'study.json').read_text())
+from hashlib import sha256
+if study.get('model_sha256') != sha256((ASSET/'00_arm_rs_asm_v3.xml').read_bytes()).hexdigest():
+    raise ValueError('请先用当前 SDK 模型重算本项目轨迹检查')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 random.seed(36);u=random.uniform;pick=random.choice
 s=bpy.context.scene
@@ -167,7 +170,7 @@ for section in ET.parse(ASSET/'00_arm_rs_asm_v3.xml').getroot().iter('body'):
         bpy.ops.wm.stl_import(filepath=str((ASSET/'meshes'/(part+'.STL')).resolve()))
         o=bpy.context.object;o.parent=arm[name]
         ma=milk
-        if 'green' in part:ma=berry
+        if ('green' in part or 'badge_with_counters' in part):ma=berry
         if 'black' in part or 'motor' in part:ma=plum
         if part.startswith('cnc'):ma=ceramic
         if part in ('pla_left','pla_right'):ma=oxide
@@ -496,5 +499,11 @@ def render(i):
 s.frame_set(1)
 bpy.context.view_layer.update()
 folder=TMP/os.environ.get('CAKE_DIR','preview');folder.mkdir(exist_ok=True,parents=True)
+# A pre-existing JPEG may belong to another arm revision or motion.
+stamp = folder / 'study.sha256'
+signature = sha256((TMP / 'study.json').read_bytes()).hexdigest()
+if any(folder.glob('*.jpg')) and (not stamp.exists() or stamp.read_text() != signature):
+    raise ValueError('旧帧与本次 SDK 轨迹不符，请改用新的 CAKE_TEMP 目录')
+stamp.write_text(signature)
 for it in os.environ.get('CAKE_FRAMES','0 72 118 190 340 423 625 671 818 930 1040 1100').split():
     for i in (range(*map(int,it.split(':'))) if ':' in it else [int(it)]):render(i)

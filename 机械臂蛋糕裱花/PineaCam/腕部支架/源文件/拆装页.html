@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松果 CAM · M3 螺纹支架拆装</title>
+<!-- @LICENSE@ -->
+<style>
+:root{color-scheme:light;--ink:#183441;--muted:#526874;--teal:#006e65;--rule:#d6dfde;--warm:#fcfbf8;font:16px/1.6 "Noto Sans CJK SC","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:#f5f4ef}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1590px;padding:30px clamp(16px,4vw,64px) 20px}
+header,footer,nav,.row,.tools,.scrub{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.3vw,36px);line-height:1.4;letter-spacing:.02em}
+h2{font-size:24px;line-height:1.4;margin:6px 0 15px}
+h3{font-size:16px;margin-bottom:12px}
+small,.hint,footer,.details{font-size:13px;color:var(--muted)}
+.kicker{font-weight:700;color:var(--teal);font-size:13px;letter-spacing:.08em;margin-bottom:5px}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border-radius:10px;border:1px solid var(--rule);background:#fff;padding:9px 15px;font-weight:600;transition:background .15s,color .15s;white-space:nowrap}
+button:hover{background:#e8efed}
+button:focus-visible,input:focus-visible{outline:3px solid #ec9759;outline-offset:2px}
+button[aria-pressed=true],#play{background:var(--teal);color:white;border-color:var(--teal)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px}
+section,aside{border:1px solid var(--rule);border-radius:22px;background:var(--warm);overflow:hidden}
+section{display:flex;flex-direction:column}
+#stage{position:relative;min-height:422px;flex:1;isolation:isolate;background:radial-gradient(#fffefa,#edf0eb)}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#829f9b35 1px,transparent 1px);background-size:19px 19px}
+#view{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#view:active{cursor:grabbing}
+#load{position:absolute;inset:46% 0 auto;text-align:center;font-size:17px;font-weight:600;color:var(--teal);pointer-events:none}
+.tools{position:absolute;right:14px;top:14px;gap:6px}
+.tools button,.pill{font-size:13px;padding:6px 12px;border-radius:24px;background:#fffffff2}
+.tools button[aria-pressed=true]{background:var(--teal)}
+#marker{position:absolute;top:17px;left:18px;font-weight:700;color:var(--teal);pointer-events:none}
+.hint{position:absolute;bottom:14px;left:14px;padding:5px 13px;background:#ffffffd9;border-radius:20px;pointer-events:none}
+#mode{position:absolute;bottom:15px;right:18px;color:#526874;font-size:13px}
+.transport{border-top:1px solid var(--rule);padding:18px 22px 20px}
+.scrub{gap:18px;margin-bottom:17px}
+#play{min-width:86px}
+input{min-width:0;flex:1;accent-color:var(--teal)}
+output{font-size:14px;min-width:53px;text-align:right;font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700}
+nav{gap:6px}
+nav button{flex:1;font-size:14px;padding:9px 5px}
+aside{display:flex;flex-direction:column;padding:27px}
+#copy{line-height:1.85;font-size:16px}
+.details{margin-top:16px;padding:12px 15px;border-radius:12px;background:#ecf3f0;font-size:14px;line-height:1.75;color:#345a55}
+hr{width:100%;border:0;border-top:1px solid var(--rule);margin:22px 0}
+.key{display:grid;grid-template-columns:14px 1fr;gap:10px 12px;align-items:center;font-size:14px}
+.key i{border-radius:4px;width:13px;height:13px}
+#cut{position:relative;display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;border-radius:8px}
+#cut img{display:block;width:100%;height:118px;object-fit:contain}
+#cut span{position:absolute;bottom:0;right:1px;font-size:12px;color:var(--teal);background:#f5f6f0;padding:3px 8px;border-radius:6px}
+#cut:hover span{background:#dcece9}
+footer{padding-top:18px;flex-wrap:wrap;line-height:1.6}
+dialog{border:none;padding:0;border-radius:15px;background:var(--warm);max-width:min(96vw,1540px);overflow:auto}
+dialog::backdrop{background:#102931aa}
+dialog{width:96vw;max-height:96dvh}
+dialog img{display:block;max-width:100%;max-height:calc(94dvh - 65px);margin:auto}
+dialog img[hidden]{display:none}
+#guideRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule)}
+#guides{display:flex;gap:8px;flex-wrap:wrap}
+#guideRow button{font-size:14px;padding:5px 12px}
+#close{align-self:flex-start}
+@media(max-width:640px){#guideRow{padding:8px}#guides{gap:4px}#guideRow button{font-size:12px;padding:5px 7px}dialog img{max-height:none}}
+@media(max-width:1220px){#marker{display:none}}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) 290px;gap:12px}body{padding:22px 2vw}aside{padding:20px}nav button{font-size:13px}#marker{display:none}}
+@media(max-width:820px){
+body{padding:16px 3vw}
+header{margin-bottom:14px}header button{padding:7px 11px;font-size:13px}
+main{display:block}#stage{height:clamp(354px,55vh,560px);min-height:0;flex:none}
+aside{margin-top:13px}nav{display:grid;grid-template-columns:1fr 1fr 1fr}nav button{padding:8px}
+.transport{padding:12px 14px 15px}.scrub{margin-bottom:12px;gap:8px}#play{font-size:14px;min-width:66px;padding:7px 10px}
+.tools{top:10px;right:11px}.tools button{font-size:12px;padding:5px 10px}
+#mode{display:none}.hint{font-size:11px;bottom:9px;left:10px}.kicker{font-size:11px}
+#copy{font-size:15px}#cut img{height:176px}h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<header>
+<div><div class="kicker">B601-RS　 /　 PineaCam</div><h1>松果 CAM 腕部支架</h1></div>
+<button id="explode" aria-pressed="false">分解视图</button>
+</header>
+<main>
+<section>
+<div id="stage">
+<canvas id="view" aria-label="松果 CAM 机械装配模型，可拖动旋转"></canvas>
+<div class="pill" id="marker">J5　/　M3 螺纹版</div>
+<div class="tools"><button id="front">正面</button><button id="back">背面</button><button id="top">俯视</button><button id="under">底部</button><button id="reset">复位</button></div>
+<div id="load">载入装配模型…</div>
+<div class="hint">拖动旋转　·　滚轮或双指缩放</div>
+<div id="mode">装配完成</div>
+</div>
+<div class="transport">
+<div class="scrub"><button id="play">看拆卸</button><input id="slider" aria-label="装配进度" min="0" max="500" value="500" type="range"><output id="amount" for="slider">100%</output></div>
+<nav id="steps" aria-label="安装步骤">
+<button>原盖</button><button>放底托</button><button>扣下沿</button><button>锁外圈</button><button>放相机</button><button>锁压臂</button>
+</nav>
+</div>
+</section>
+<aside>
+<div id="text" aria-live="polite"><div class="kicker" id="number"></div><h2 id="title"></h2><p id="copy"></p><div class="details" id="tip"></div></div>
+<hr>
+<h3>零件对照</h3>
+<div class="key"><i style="background:#38505d"></i><span>A　底托 × 1</span><i style="background:#159e95"></i><span>B　弧形夹脚 × 2</span><i style="background:#ef884b"></i><span>C　左右压臂各 1 根</span><i style="background:#abbac5"></i><span>外圈 26 × 3，左前 12 × 1</span><i style="background:#79b2df"></i><span>侧面 6 × 2</span></div>
+<hr>
+<button id="cut"><img alt="底托和夹脚螺丝的轴向剖面" src="@SECTION@"><span>孔位、剖面和试片 ↗</span></button>
+</aside>
+</main>
+<footer><span>保留原盖四颗沉头螺钉，支架无需胶水、螺母或垫圈。</span><span>离线几何演示　·　尚未验证实物承载</span></footer>
+<dialog id="detail" aria-label="装配图纸">
+<div id="guideRow"><div id="guides">
+<button>孔位与螺纹</button><button>夹持原理</button><button>外圈安装</button><button>压臂安装</button><button>先打试片</button>
+</div><button id="close">关闭</button></div>
+<img id="guide0" src="@FASTENERS@" alt="三种螺丝的孔位、长度和螺纹剖面">
+<img id="guide1" src="@DIAGRAM@" hidden alt="总装与原盖下沿剖面">
+<img id="guide2" src="@LOWER@" hidden alt="夹脚和底托安装顺序">
+<img id="guide3" src="@UPPER@" hidden alt="压臂安装与拆卸">
+<img id="guide4" src="@TRIAL@" hidden alt="双孔试片检验和正式打印方向">
+</dialog>
+<script type="application/octet-stream" id="parts">@MESH@</script>
+<script type="application/octet-stream" id="face">@FACE@</script>
+<script>@JS@</script>
+</body>
+</html>

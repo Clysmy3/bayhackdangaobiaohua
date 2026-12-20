@@ -106,6 +106,9 @@ lightarea((-.3,-1,1.35),(.3,0,.1),31,1.5,(1,.97,.92))
 lightarea((-.75,.6,.98),(.24,.1,.15),22,.65,(1,.87,.64))
 # Real RS visual meshes; finish is a concept colourway
 motion=json.loads((P/'motion.json').read_text());arm={}
+from hashlib import sha256
+if motion.pop('model_sha256', None) != sha256((ASSET/'00_arm_rs_asm_v3.xml').read_bytes()).hexdigest():
+    raise ValueError('请先用当前 SDK 模型运行 motion.py')
 for section in ET.parse(ASSET/'00_arm_rs_asm_v3.xml').getroot().iter('body'):
     name=section.get('name');arm[name]=node()
     for g in section.findall('geom'):
@@ -114,7 +117,7 @@ for section in ET.parse(ASSET/'00_arm_rs_asm_v3.xml').getroot().iter('body'):
         bpy.ops.wm.stl_import(filepath=str((ASSET/'meshes'/(part+'.STL')).resolve()))
         o=bpy.context.object;o.parent=arm[name]
         ma=milk
-        if 'green' in part:ma=orange
+        if ('green' in part or 'badge_with_counters' in part):ma=orange
         if 'black' in part or 'motor' in part:ma=green
         if part.startswith('cnc'):ma=ivory
         if part in ['pla_left','pla_right']:ma=iron

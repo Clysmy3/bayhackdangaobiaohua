@@ -25,12 +25,12 @@
   "steps": 29663,
   "feedback_checks": 5934,
   "planned_vmax_deg_s": 20.0,
-  "joint_margin_deg": 50.20230382146278,
-  "min_gap_mm": 2.8256426145384728,
-  "peak_tip_error_mm": 0.008563705743175056,
-  "peak_joint_error_deg": 0.002203254168215626,
-  "peak_model_speed_deg_s": 20.122694927374713,
-  "peak_effort_fraction": 0.20860315228773862,
+  "joint_margin_deg": 50.20231488414318,
+  "min_gap_mm": 2.825640842417539,
+  "peak_tip_error_mm": 0.008671782314920575,
+  "peak_joint_error_deg": 0.002232416108921301,
+  "peak_model_speed_deg_s": 20.125108641005376,
+  "peak_effort_fraction": 0.20981162125332903,
   "xy_mm_note": "a 为花头起点，b 为细尾终点，基座坐标系",
   "tip_xy_mm": [
     {
@@ -139,7 +139,7 @@
     "return": {
       "duration_s": 9.53,
       "samples": 1907,
-      "min_gap_mm": 42.82680481197307
+      "min_gap_mm": 42.82680481197325
     }
   },
   "geometry": {

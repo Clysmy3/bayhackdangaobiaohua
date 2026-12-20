@@ -98,7 +98,7 @@ class SeeedB601RSFollowerConfig(RobotConfig, SeeedB601FollowerConfigBase):
     gravity_urdf_path: str = str(
         Path(__file__).resolve().parent
         / "assets"
-        / "00-arm-rs_asm-v3.urdf"
+        / "ReBot_Arm_RS.urdf"
     )
 
     # The Kp parameter for the MIT control mode of the gripper.

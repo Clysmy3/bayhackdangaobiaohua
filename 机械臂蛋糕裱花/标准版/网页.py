@@ -1,6 +1,6 @@
 """Build the portable offline review from the film's actual motion and surfaces."""
 from pathlib import Path
-import base64, gzip, json, os, subprocess
+import base64, gzip, hashlib, json, os, subprocess
 import xml.etree.ElementTree as ET
 import numpy as np
 import fast_simplification
@@ -33,6 +33,9 @@ def stl(name):
 def build():
     model=ET.parse(ARM/'00_arm_rs_asm_v3.xml')
     study=json.loads((TMP/'study.json').read_text(encoding='utf8'))
+    digest=hashlib.sha256((ARM/'00_arm_rs_asm_v3.xml').read_bytes()).hexdigest()
+    if study.get('model_sha256') != digest:
+        raise ValueError('请用当前 B601-RS SDK 模型重算轨迹后再生成网页')
     frames=study['frames']
     data=dict(steps=study['steps'],spans=EVENTS,fps=FPS,x0=CENTER[0]*1000,top=CENTER[2]*1000,
               pitch=PITCH,settle=RELAX,sides=SIDES//2,
@@ -47,6 +50,7 @@ def build():
         name=b.get('name')
         data['arm'][name]=[matrices([f['frames'][name] for f in frames]),
                       [stl(g.get('mesh')) for g in b.findall("geom[@group='1']")]]
+    data['model_sha256']=digest
     data['tool']=matrices([f['tool'] for f in frames])
     data['motifs']=[]
     for e in EVENTS:
@@ -65,7 +69,7 @@ def build():
 
 def pack():
     payload=TMP/'review.dat'
-    if os.environ.get('CAKE_REUSE')!='1' or not payload.exists():payload.write_text(build())
+    payload.write_text(build())  # Meshes and motion must come from the same revision.
     js=subprocess.check_output([str(MODULES/'.bin/esbuild'),str(WEB/'app.js'),
        '--bundle','--minify','--format=iife','--legal-comments=none','--charset=utf8'],
        env={**os.environ,'NODE_PATH':str(MODULES)},text=True)

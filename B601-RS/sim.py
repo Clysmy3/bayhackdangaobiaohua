@@ -10,7 +10,7 @@ MODEL = Path(__file__).resolve().parent / 'model' / '00_arm_rs_asm_v3.xml'
 def main(show=False):
     model = mujoco.MjModel.from_xml_path(str(MODEL))
     data = mujoco.MjData(model)
-    assert model.nq == model.nu == 8 and model.nmesh == 30
+    assert model.nq == model.nu == 8 and model.nmesh == 32
     mujoco.mj_resetDataKeyframe(model, data, 0)
     mujoco.mj_forward(model, data)
     q0=data.qpos.copy()

@@ -21,17 +21,31 @@
     panel.rotateZ(Math.PI);
     panel.castShadow=panel.receiveShadow=false;
     // Motor 5 has its four-screw cap at y = -103 mm in link4 coordinates.
-    // The board's +Y points out of the cap. Leave the lens recess open.
     const link=rig[Object.keys(data.arm).indexOf('link4')][0];
     const mount=group(link,87,-103,-30.75);
+    // The removable clamp, its hardware and pads share the exported STEP coordinates.
+    // Its +Z points out of the lid (-Y of link4). Only the installed unit gets a bracket.
+    const bracket=group(mount);
+    bracket.rotation.x=Math.PI/2;
+    for(const [id,color,points,faces] of data.bracket){
+        const geo=new T.BufferGeometry();
+        geo.setAttribute('position',new T.BufferAttribute(mm(points),3));
+        geo.setIndex(new T.BufferAttribute(unpack(faces,Uint16Array),1));
+        const metal=/^[MNW]/.test(id);
+        const m=material(color,metal?.28:.51,metal?.65:.045);
+        const part=put(bracket,geo.toNonIndexed(),m);
+        part.geometry.computeVertexNormals();
+        part.name=id;
+        geo.dispose();
+    }
+    // Stand the LCD on its long edge. In link4, +X points towards the
+    // gripper, -Y is up from the cap and +Z is screen-right.
     const installed=board.clone();
-    installed.rotation.z=Math.PI;
-    installed.position.y=-18;
+    installed.rotation.set(Math.PI/2,0,-Math.PI/2);
+    // GLB case centre is at Y=3.225 mm; its bottom (Z=-24.86) rests on the 8 mm base.
+    installed.position.set(-3.225,-(8+24.86),0);
     mount.add(installed);
-    const foot=cylinder(mount,25,3,black,0,0,-1.5);
-    foot.rotation.x=Math.PI/2;
-    for(const x of [-21,21])box(mount,7,8,32,dust,x,-7,0);
-    const focusPoint=()=>new T.Vector3(0,-16,0).applyMatrix4(mount.matrixWorld);
+    const focusPoint=()=>new T.Vector3(0,-23,0).applyMatrix4(mount.matrixWorld);
     const studio=new T.Scene();
     studio.environment=scene.environment;
     studio.environmentIntensity=1.2;
@@ -105,9 +119,11 @@
     function reset(){
         const close=view===0;
         const target=view===3?focusPoint():close?new T.Vector3(0,-3,0):new T.Vector3(240,0,220);
-        const dir=view===3?new T.Vector3(.58,-1,1.45):close?new T.Vector3(.43,-1,.36):new T.Vector3(.39,-1,.85);
-        const height=view===3?Math.max(164,228/cam.aspect):close?Math.max(97,124/cam.aspect):Math.max(745,925/cam.aspect);
+        const dir=view===3?new T.Vector3(1,-.41,-.22):close?new T.Vector3(.43,-1,.36):new T.Vector3(1,-.84,.26);
+        const height=view===3?Math.max(129,157/cam.aspect):close?Math.max(97,124/cam.aspect):Math.max(745,925/cam.aspect);
         const distance=height/(2*Math.tan(cam.fov*rad/2));
+        // The wrist pitches down while piping. Allow a view from below the LCD.
+        controls.maxPolarAngle=view===3?Math.PI-.01:1.58;
         controls.minDistance=close?55:view===3?105:290;controls.maxDistance=distance*2;
         controls.target.copy(target);
         cam.position.copy(target).addScaledVector(dir.normalize(),distance);

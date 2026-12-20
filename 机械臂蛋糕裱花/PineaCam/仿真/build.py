@@ -1,6 +1,7 @@
 """Build one offline viewer from the supplied GLB, practice data and board art."""
 import base64
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -20,6 +21,7 @@ MODULES = Path(os.environ.get("CAKE_MODULES", WEB / "node_modules")).resolve()
 sys.path.insert(0, str(CAM))
 from cream_face.face import draw, cv2
 from cream_face.cues import cue, MODES
+from bracket import bracket
 
 
 def b64(data):
@@ -58,6 +60,23 @@ def housing():
     return list(parts(0, np.eye(4)))
 
 
+def mount_parts():
+    return [
+        [name, int.from_bytes(bytes(color), "big"), b64(np.rint(v*100).astype("<i2")), b64(f)]
+        for name, color, v, f in bracket()
+    ]
+
+
+def motor_five():
+    # Preserve the original cap lip and four recessed screws in the close-up.
+    path = CAKE.parent / "B601-RS/model/meshes/motor_5.STL"
+    raw = np.fromfile(path, dtype=[("normal","<3f4"), ("v","<9f4"), ("attr","<u2")], offset=84)
+    vertices, indices = np.unique(np.rint(raw["v"].reshape(-1,3)*100000).astype("<i2"),
+                                  axis=0, return_inverse=True)
+    assert len(vertices) < 65536
+    return ["motor_5", b64(vertices), b64(indices.astype("<u2"))]
+
+
 def sprites(mode):
     def frame(i):
         return draw(mode, 3.7*i/48)
@@ -69,10 +88,17 @@ def build():
     review = (CAKE / "裱花练习台.html").read_text(encoding="utf8")
     payload = re.search('id="payload">(.+?)</script>', review).group(1)
     data = json.loads(gzip.decompress(base64.b64decode(payload)))
+    xml = CAKE.parent / "B601-RS/model/00_arm_rs_asm_v3.xml"
+    if data.get("model_sha256") != hashlib.sha256(xml.read_bytes()).hexdigest():
+        raise ValueError("先用当前 SDK 模型更新裱花练习台")
     phases = ["接近", "落嘴", "起挤", "成形", "收压", "离开", "空移", "退出", "完成"]
     data["phases"] = phases
     data["moods"] = [cue(phases[r[1]], data["spans"][r[0]]["name"]) for r in data["indicators"]]
     data["housing"] = housing()
+    data["bracket"] = mount_parts()
+    sections = data["arm"]["link4"][1]
+    motor = next(i for i,part in enumerate(sections) if part[0]=="motor_5")
+    sections[motor] = motor_five()
     data["sheets"] = {mode: sprites(mode) for mode in sorted(MODES | {"lost"})}
     payload = b64(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0))
     # Reuse the existing Three.js scene and gesture geometry without repacking the practice page.

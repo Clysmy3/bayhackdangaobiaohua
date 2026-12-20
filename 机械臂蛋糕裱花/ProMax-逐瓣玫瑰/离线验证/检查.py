@@ -1,5 +1,5 @@
 """Sampled FCL geometry checks on the offline visual mock-up, in metres."""
-from 轨迹 import ASSET, DOC, DEFAULT_DIR, transform, run
+from 轨迹 import MODEL_SHA, ASSET, DOC, DEFAULT_DIR, transform, run
 import fcl, json, numpy as np, argparse
 from 手法 import MOUND, SPANS, CENTER, LIP, zrot, gesture, pose, FPS, END, LAST
 from 花瓣 import Petal, nozzle_sections, faces, SETTLE
@@ -33,6 +33,8 @@ def surface(verts,caps=True):
 
 def check():
     study=json.loads((DEFAULT_DIR/'study.json').read_text())
+    if study.get('model_sha256') != MODEL_SHA:
+        raise ValueError('轨迹与 SDK 模型不匹配，请重算本组动作')
     cx,cy,cz=study['center']
     arm={};skip=set()
     for parent in DOC.find('worldbody').iter():

@@ -1,0 +1,58 @@
+{
+  "scope": "仅离线仿真，动作时长从首姿悬停到末姿悬停，未验证真机、管路或腕屏",
+  "motor_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "feed_enabled": false,
+  "surface_z_mm": 0,
+  "center_xy_mm": [
+    420.0,
+    0.0
+  ],
+  "arc_rotation_deg": -60,
+  "shoulder_to_tip_mm": 43.0,
+  "outer_mm": 11.0,
+  "lift_mm": 60.0,
+  "count": 1,
+  "payload_g": null,
+  "assumed_g": null,
+  "duration_s": 16.891,
+  "steps": 16891,
+  "feedback_checks": 3380,
+  "planned_vmax_deg_s": 12.0,
+  "joint_margin_deg": 32.92243780965243,
+  "min_gap_mm": 62.55407042363663,
+  "peak_tip_error_mm": 0.006101507705694948,
+  "peak_joint_error_deg": 0.0013576633954868228,
+  "peak_model_speed_deg_s": 12.087564846352766,
+  "peak_effort_fraction": 0.17010416681646892,
+  "xy_mm_note": "a 为花头起点，b 为细尾终点，基座坐标系",
+  "tip_xy_mm": [
+    {
+      "index": 1,
+      "a": [
+        385.387,
+        -42.743
+      ],
+      "b": [
+        408.059,
+        -53.688
+      ]
+    }
+  ],
+  "reference_timing_s": [],
+  "transfer_study": null,
+  "geometry": {
+    "samples": 3380,
+    "pairs_per_sample": 36,
+    "collisions": 0,
+    "bracket": "J6-V3.1-P1.90-L11.20",
+    "tip": "齿尖实测外接圆至台肩半径 13.5 mm 的近似圆台",
+    "excluded": "相邻关节、设计配合面、管路、腕屏、工位杂物及已形成的奶油"
+  }
+}

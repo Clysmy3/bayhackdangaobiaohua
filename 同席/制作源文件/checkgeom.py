@@ -5,6 +5,9 @@ from scipy.spatial.transform import Rotation
 p=Path(os.environ.get('TX_ASSET',Path(__file__).resolve().parents[2] / 'B601-RS/model'))
 world=ET.parse(p/'00_arm_rs_asm_v3.xml').getroot().find('worldbody')
 poses=json.loads((Path(os.environ.get('TX_TEMP','/tmp/txfilm'))/'motion.json').read_text())
+from hashlib import sha256
+if poses.pop('model_sha256', None) != sha256((p/'00_arm_rs_asm_v3.xml').read_bytes()).hexdigest():
+    raise ValueError('请先用当前 SDK 模型运行 motion.py')
 def get(f):
     return {k:np.asarray(v) for k,v in poses[str(f)]['arm'].items()},np.asarray(poses[str(f)]['basket'])
 def load(m):

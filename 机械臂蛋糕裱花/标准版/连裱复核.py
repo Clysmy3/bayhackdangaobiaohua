@@ -54,7 +54,7 @@ def station(center, mount, extension, *, paper=False, payload_g=None):
     root.remove(root.find("equality"))
     act = root.find("actuator")
     for motor in list(act):
-        if motor.get("joint") in ("joint_left", "joint_right"):
+        if motor.get("joint") in ("gripper_joint1", "gripper_joint2"):
             act.remove(motor)
     # The old upright plunger is absent. Do not assume an auger location.
     world = root.find("worldbody")

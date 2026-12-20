@@ -8,7 +8,12 @@ from scipy.optimize import least_squares
 
 HERE = Path(__file__).resolve().parent
 ASSET = Path(os.environ.get('B601_ASSET', HERE.parents[2]/'B601-RS/model'))
-DOC = ET.parse(ASSET/'00_arm_rs_asm_v3.xml').getroot()
+from hashlib import sha256
+MODEL_XML = (ASSET/'00_arm_rs_asm_v3.xml').read_bytes()
+MODEL_SHA = sha256(MODEL_XML).hexdigest()
+DOC = ET.fromstring(MODEL_XML)
+if DOC.get('model') != 'D17 B601-RS SDK':
+    raise ValueError('B601_ASSET 需要使用本项目 SDK 版本模型')
 DEFAULT_DIR = Path(os.environ.get('CAKE_TEMP','/tmp/bayhack-piping'))
 def transform(p=(0,0,0), rotation=None):
     m = np.eye(4)
@@ -84,7 +89,7 @@ def run(out=DEFAULT_DIR):
     print('largest step at',np.unravel_index(np.abs(dq).argmax(),dq.shape),'max error at',np.argmax(err)//2)
     if max(err)>=1e-6 or max(tilt)>=1e-5 or stats['angle_margin_deg']<=0 or stats['max_step_deg']>=4.5:
         raise ValueError('未通过本轮离线姿态或连续性检查。')
-    (out/'study.json').write_text(json.dumps({'stats':stats,'frames':data,'spans':SPANS,'steps':STEPS,
+    (out/'study.json').write_text(json.dumps({'model_sha256':MODEL_SHA,'stats':stats,'frames':data,'spans':SPANS,'steps':STEPS,
             'center':CENTER.tolist(),'fps':FPS,'duration':(END+1)/FPS},separators=(',',':'),ensure_ascii=False))
     return stats
 

@@ -36,6 +36,8 @@ def quat(r):
 def xml_for_station(center=CENTER, mass=.16, meshdir=None, q0=None):
     """Create the MJCF in memory. Untouched source model stays usable separately."""
     root = ET.parse(ASSET / '00_arm_rs_asm_v3.xml').getroot()
+    if root.get('model') != 'D17 B601-RS SDK':
+        raise ValueError('请使用 B601-RS/build_mjcf.py 从 SDK 模型重建工位')
     root.set('model', 'D17 / B601-RS / star tip')
     root.find('compiler').set('meshdir', str(meshdir or (ASSET/'meshes').resolve()))
     root.find('statistic').attrib.update(center='.245 0 .156', extent='.855')

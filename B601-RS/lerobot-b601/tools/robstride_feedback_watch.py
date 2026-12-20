@@ -32,7 +32,9 @@ ERR = 0x20000000
 STATUS_TYPE = 2
 ACTIVE_REPORT_TYPE = 24
 STATUS_TYPES = (STATUS_TYPE, ACTIVE_REPORT_TYPE)
-STATUS_FILTER_MASK = EFF | RTR | ERR | 0x1F00FFFF
+# CAN_ERR_FLAG in a Linux receive mask selects error frames instead of
+# ordinary data frames. ingest() still rejects packets carrying ERR.
+STATUS_FILTER_MASK = EFF | RTR | 0x1F00FFFF
 SO_TIMESTAMPNS = getattr(socket, "SO_TIMESTAMPNS", 35)
 CLOCK_OFFSET_TOLERANCE_NS = 1_000_000
 # Bounds match the local MotorBridge private-protocol RS model catalog.
@@ -113,6 +115,8 @@ class RobStrideFeedbackWatch:
                 raise ValueError(f"invalid model limits for {name}")
         self._names_by_id = {pair: name for name, pair in self.motor_ids.items()}
         self._frames: dict[str, StatusFrame] = {}
+        self._replies: dict[str, StatusFrame] = {}
+        self.first_fault: tuple[str, StatusFrame] | None = None
         self._wall_offset_ns = time.time_ns() - time.monotonic_ns()
         self.clock_changed = False
         self._sock = socket.socket(socket.AF_CAN, socket.SOCK_RAW, socket.CAN_RAW)
@@ -164,6 +168,10 @@ class RobStrideFeedbackWatch:
             received_unix_ns=received_unix_ns,
             received_monotonic_ns=received_unix_ns - self._wall_offset_ns,
         )
+        if comm_type == STATUS_TYPE:
+            self._replies[name] = self._frames[name]
+        if self._frames[name].fault_bits and self.first_fault is None:
+            self.first_fault = (name, self._frames[name])
 
     def drain(self) -> None:
         """Read a bounded batch; delayed queue draining does not refresh old data."""
@@ -187,6 +195,10 @@ class RobStrideFeedbackWatch:
     def snapshot(self) -> dict[str, StatusFrame]:
         """Return a copy whose frozen entries retain their original receive times."""
         return dict(self._frames)
+
+    def reply_snapshot(self) -> dict[str, StatusFrame]:
+        """Type 2 only. An unsolicited type 24 cannot confirm a new command."""
+        return dict(self._replies)
 
     def close(self) -> None:
         """Close the listener; this operation never commands or disables motors."""
