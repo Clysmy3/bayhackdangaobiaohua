@@ -2,6 +2,37 @@
 
 D17 莫比乌斯队 · 生活方式主题 · 硬件赛道 · 未来智能家居
 
+## 快速使用
+
+以下命令按本机环境记录。真机仍暂停使能。重启 CAN 会中断通信，须先确认机械臂有独立支撑、驱动已安全停机且没有控制程序占用总线。不要用重设零位绕过保护。
+
+### 设置零位（Set Zero）· 打开调试界面
+
+```bash
+cd -- /media/lmz/ubuntu-extend/arm_robotics_workspace/rebot-b601-workspace && /home/lmz/.venvs/rebot-b601-rs/bin/motorbridge-gateway -- --bind 127.0.0.1:9002
+```
+
+然后打开 [MotorBridge Studio](https://motorbridge.github.io/motorbridge-studio/)。启动网关本身不会写入零位。
+
+### 启动 CAN 通信并检查电机在线状态（ID 1–7）
+
+```bash
+cd /media/lmz/ubuntu-extend/arm_robotics_workspace/rebot-b601-workspace && \
+source ~/anaconda3/etc/profile.d/conda.sh && \
+conda activate rebot-b601-rs-sim && \
+sudo ip link set can0 down && \
+sudo ip link set can0 type can bitrate 1000000 && \
+sudo ip link set can0 up && \
+ip -details link show can0 && \
+motorbridge-cli scan \
+  --vendor robstride \
+  --transport socketcan \
+  --channel can0 \
+  --start-id 1 \
+  --end-id 7 \
+  --timeout-ms 300
+```
+
 **一只开口星齿嘴，三种裱花手法。** 家人挑花形、留出想写字的位置。B601-RS 负责提落、倾斜和转腕，推料器配合松紧，让同一种奶油霜在蛋糕上形成星花、贝壳花边和旋花。
 
 **[蛋糕任务管理系统](frontend/蛋糕任务管理系统.html)**　·　**[看 43 秒 Blender 演示](机械臂蛋糕裱花/演示/一嘴三花-标准版.mp4)**　·　[离线裱花练习台](机械臂蛋糕裱花/裱花练习台.html)　·　[等比例 A4 练习纸](机械臂蛋糕裱花/演示/裱花练习纸-A4.pdf)
