@@ -6,13 +6,13 @@ D17 莫比乌斯队 · 生活方式主题 · 硬件赛道 · 未来智能家居
 
 以下命令按本机环境记录。真机仍暂停使能。重启 CAN 会中断通信，须先确认机械臂有独立支撑、驱动已安全停机且没有控制程序占用总线。不要用重设零位绕过保护。
 
-### 设置零位（Set Zero）· 打开调试界面
+### 使用 MotorBridge Studio 设置电机零位（Set Zero）
 
 ```bash
 cd -- /media/lmz/ubuntu-extend/arm_robotics_workspace/rebot-b601-workspace && /home/lmz/.venvs/rebot-b601-rs/bin/motorbridge-gateway -- --bind 127.0.0.1:9002
 ```
 
-然后打开 [MotorBridge Studio](https://motorbridge.github.io/motorbridge-studio/)。启动网关本身不会写入零位。
+上面的命令只启动网关。电机零位通过 [MotorBridge Studio](https://motorbridge.github.io/motorbridge-studio/) 中的 **Set Zero** 功能设置。
 
 ### 启动 CAN 通信并检查电机在线状态（ID 1–7）
 
